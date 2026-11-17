@@ -3,10 +3,7 @@ package lk.clean.architecture.cart.api.infrastructure.persistence.configs;
 import lk.clean.architecture.cart.api._domain.repositories.CartRepository;
 import lk.clean.architecture.cart.api._domain.repositories.ProductRepository;
 import lk.clean.architecture.cart.api.application.usecase.cart.*;
-import lk.clean.architecture.cart.api.application.usecase.product.CreateProductUseCase;
-import lk.clean.architecture.cart.api.application.usecase.product.CreateProductUseCaseImpl;
-import lk.clean.architecture.cart.api.application.usecase.product.UpdateProductUseCase;
-import lk.clean.architecture.cart.api.application.usecase.product.UpdateProductUseCaseImpl;
+import lk.clean.architecture.cart.api.application.usecase.product.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -66,5 +63,11 @@ public class UseCaseBeanConfigs {
     @Bean
     public UpdateProductUseCase updateProductUseCase(ProductRepository productRepository) {
         return new UpdateProductUseCaseImpl(productRepository);
+    }
+
+    //find-product-by-id
+    @Bean
+    public FindProductByIdUseCase findProductByIdUseCase(ProductRepository productRepository) {
+        return new FindProductByIdUseCaseImpl(productRepository);
     }
 }
