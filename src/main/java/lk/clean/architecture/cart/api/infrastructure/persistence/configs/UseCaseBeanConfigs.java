@@ -70,4 +70,10 @@ public class UseCaseBeanConfigs {
     public FindProductByIdUseCase findProductByIdUseCase(ProductRepository productRepository) {
         return new FindProductByIdUseCaseImpl(productRepository);
     }
+
+    //change product-status
+    @Bean
+    public ChangeProductStatusUseCase changeProductStatusUseCase(ProductRepository productRepository) {
+        return new ChangeProductStatusUseCaseImpl(productRepository);
+    }
 }
