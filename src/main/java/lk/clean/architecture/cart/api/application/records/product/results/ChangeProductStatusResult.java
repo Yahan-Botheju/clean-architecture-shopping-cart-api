@@ -1,4 +1,25 @@
 package lk.clean.architecture.cart.api.application.records.product.results;
 
-public record ChangeProductStatusResult() {
+import lk.clean.architecture.cart.api._domain.models.Money;
+
+import java.util.UUID;
+
+public record ChangeProductStatusResult(
+        UUID productId,
+        String productName,
+        String productDescription,
+        Money productPrice,
+        boolean isProductAvailable
+) {
+    public ChangeProductStatusResult {
+        if (productId == null) {
+            throw new IllegalArgumentException("product ID cannot be empty!");
+        }
+        if (productName.trim().isEmpty()) {
+            throw new IllegalArgumentException("product name cannot be empty!");
+        }
+        if (productPrice == null) {
+            throw new IllegalArgumentException("product price cannot be empty!");
+        }
+    }
 }
