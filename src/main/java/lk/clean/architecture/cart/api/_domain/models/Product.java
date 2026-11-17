@@ -85,6 +85,14 @@ public class Product {
         this.isProductAvailable = false;
     }
 
+    //change-product-status
+    public void changeProductStatus(Boolean productStatus){
+        if(productStatus == null){
+            throw new IllegalArgumentException("Product status cannot be null!");
+        }
+        this.isProductAvailable = productStatus;
+    }
+
     //update product
     public void updateProduct(
             String productName,
