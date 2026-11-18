@@ -8,7 +8,7 @@ import lk.clean.architecture.cart.api.web.DTOs.cart.request.CreateCartRequestDTO
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.UpdateCartItemQuantityRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.*;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.MoneyResponseDTO;
-import lk.clean.architecture.cart.api.web.webMappers.CartWebMapper;
+import lk.clean.architecture.cart.api.web.webMappers.cart.CartWebMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
