@@ -1,6 +1,6 @@
 package lk.clean.architecture.cart.api.application.records.product.results;
 
-import lk.clean.architecture.cart.api._domain.models.Money;
+import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 
 import java.util.UUID;
 
@@ -8,7 +8,7 @@ public record ChangeProductStatusResult(
         UUID productId,
         String productName,
         String productDescription,
-        Money productPrice,
+        MoneyResult productPrice,
         boolean isProductAvailable
 ) {
     public ChangeProductStatusResult {

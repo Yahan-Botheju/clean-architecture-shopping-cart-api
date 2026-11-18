@@ -5,6 +5,7 @@ import lk.clean.architecture.cart.api._domain.repositories.ProductRepository;
 import lk.clean.architecture.cart.api.application.exception.ProductNotFoundException;
 import lk.clean.architecture.cart.api.application.records.product.commands.ChangeProductStatusCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.ChangeProductStatusResult;
+import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 
 public class ChangeProductStatusUseCaseImpl implements ChangeProductStatusUseCase {
 
@@ -39,7 +40,7 @@ public class ChangeProductStatusUseCaseImpl implements ChangeProductStatusUseCas
                 savedProduct.getProductId(),
                 savedProduct.getProductName(),
                 savedProduct.getProductDescription(),
-                savedProduct.getProductPrice(),
+                new MoneyResult(savedProduct.getProductPrice().amount(), savedProduct.getProductPrice().currency()),
                 savedProduct.isProductAvailable()
         );
     }
