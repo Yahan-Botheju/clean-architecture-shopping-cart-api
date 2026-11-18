@@ -4,6 +4,7 @@ import lk.clean.architecture.cart.api._domain.models.Product;
 import lk.clean.architecture.cart.api._domain.repositories.ProductRepository;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.UpdateProductResult;
+import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 
 public class UpdateProductUseCaseImpl implements UpdateProductUseCase {
 
@@ -35,7 +36,7 @@ public class UpdateProductUseCaseImpl implements UpdateProductUseCase {
                 updatedProduct.getProductId(),
                 updatedProduct.getProductName(),
                 updatedProduct.getProductDescription(),
-                updatedProduct.getProductPrice(),
+                new MoneyResult(updatedProduct.getProductPrice().amount(), updatedProduct.getProductPrice().currency()),
                 updatedProduct.isProductAvailable()
         );
     }
