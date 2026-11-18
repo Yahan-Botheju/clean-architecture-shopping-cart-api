@@ -1,15 +1,12 @@
 package lk.clean.architecture.cart.api.web.DTOs.product.response;
 
 import lk.clean.architecture.cart.api._domain.models.Money;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.UUID;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
+@Getter
+@Setter
 public class FindProductByIdResponseDTO {
     private UUID productId;
     private String productName;
