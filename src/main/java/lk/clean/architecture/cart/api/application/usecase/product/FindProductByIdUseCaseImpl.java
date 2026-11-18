@@ -5,6 +5,7 @@ import lk.clean.architecture.cart.api._domain.repositories.ProductRepository;
 import lk.clean.architecture.cart.api.application.exception.ProductNotFoundException;
 import lk.clean.architecture.cart.api.application.records.product.commands.FindProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.FindProductResult;
+import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 
 public class FindProductByIdUseCaseImpl implements FindProductByIdUseCase {
 
@@ -26,7 +27,7 @@ public class FindProductByIdUseCaseImpl implements FindProductByIdUseCase {
                 product.getProductId(),
                 product.getProductName(),
                 product.getProductDescription(),
-                product.getProductPrice(),
+                new MoneyResult(product.getProductPrice().amount(), product.getProductPrice().currency()),
                 product.isProductAvailable()
         );
     }
