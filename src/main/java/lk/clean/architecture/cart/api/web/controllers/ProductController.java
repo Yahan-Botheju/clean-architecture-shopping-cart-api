@@ -11,7 +11,7 @@ import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequ
 import lk.clean.architecture.cart.api.web.DTOs.product.request.UpdateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.CreateProductResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.UpdateProductResponseDTO;
-import lk.clean.architecture.cart.api.web.webMappers.ProductWebMapper;
+import lk.clean.architecture.cart.api.web.webMappers.product.ProductWebMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

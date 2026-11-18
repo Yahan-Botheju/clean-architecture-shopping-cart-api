@@ -1,4 +1,4 @@
-package lk.clean.architecture.cart.api.web.webMappers;
+package lk.clean.architecture.cart.api.web.webMappers.product;
 
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
