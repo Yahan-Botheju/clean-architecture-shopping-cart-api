@@ -1,13 +1,17 @@
 package lk.clean.architecture.cart.api.web.webMappers.product;
 
+import lk.clean.architecture.cart.api.application.records.product.commands.ChangeProductStatusCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.FindProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
+import lk.clean.architecture.cart.api.application.records.product.results.ChangeProductStatusResult;
 import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
 import lk.clean.architecture.cart.api.application.records.product.results.FindProductResult;
 import lk.clean.architecture.cart.api.application.records.product.results.UpdateProductResult;
+import lk.clean.architecture.cart.api.web.DTOs.product.request.ChangeProductStatusRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.UpdateProductRequestDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.ChangeProductStatusResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.CreateProductResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.FindProductByIdResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.UpdateProductResponseDTO;
@@ -43,4 +47,13 @@ public interface ProductWebMapper {
 
     //to response
     FindProductByIdResponseDTO toFindProductResponseDTO(FindProductResult findProductResult);
+
+
+    /* __CHANGE_PRODUCT_STATUS__ */
+
+    //to command
+    ChangeProductStatusCommand toChangeProductStatusCommand(UUID productId, ChangeProductStatusRequestDTO changeProductStatusRequestDTO);
+
+    //to response
+    ChangeProductStatusResponseDTO  toChangeProductStatusResponseDTO(ChangeProductStatusResult changeProductStatusResult);
 }
