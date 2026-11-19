@@ -1,5 +1,6 @@
 package lk.clean.architecture.cart.api.application.usecase.product;
 
+import lk.clean.architecture.cart.api._domain.models.Money;
 import lk.clean.architecture.cart.api._domain.models.Product;
 import lk.clean.architecture.cart.api._domain.repositories.ProductRepository;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
@@ -25,7 +26,7 @@ public class UpdateProductUseCaseImpl implements UpdateProductUseCase {
         product.updateProduct(
                 updateProductCommand.productName(),
                 updateProductCommand.productDescription(),
-                updateProductCommand.productPrice()
+                new Money(updateProductCommand.productPrice().amount(), updateProductCommand.productPrice().currency())
         );
         //set product available
         product.setProductAvailable();
