@@ -12,9 +12,9 @@ public class UpdateProductRequestDTO {
     @NotBlank(message = "Product name cannot be empty")
     private String productName;
 
-    @NotBlank(message = "Product name cannot be empty")
+    @NotBlank(message = "Product description cannot be empty")
     private String productDescription;
 
     @NotNull(message = "Money cannot be empty")
-    private ProductMoneyRequestDTO priceRequestDTO;
+    private ProductMoneyRequestDTO productPrice;
 }
