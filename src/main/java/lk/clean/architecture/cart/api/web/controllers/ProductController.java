@@ -79,7 +79,7 @@ public class ProductController {
     }
 
     //find-product-by-id
-    @PostMapping("/{productId}")
+    @GetMapping("/{productId}")
     public ResponseEntity<FindProductByIdResponseDTO> findProductById(
             @PathVariable UUID productId
     ){
