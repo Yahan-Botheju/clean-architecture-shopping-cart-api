@@ -9,7 +9,6 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface ProductMoneyMapper {
 
-
    /* __UPDATE_PRODUCT__*/
 
    //map money request
