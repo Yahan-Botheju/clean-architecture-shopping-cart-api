@@ -9,6 +9,6 @@ public record CreateProductResult(
         String productName,
         String productDescription,
         MoneyResult productPrice,
-        boolean isProductAvailable
+        boolean productAvailable
 ) {
 }
