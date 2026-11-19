@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 
 @Getter
 @Setter
-public class MoneyResponseDTO {
+public class CartMoneyResponseDTO {
     private BigDecimal amount;
     private String currency;
 }

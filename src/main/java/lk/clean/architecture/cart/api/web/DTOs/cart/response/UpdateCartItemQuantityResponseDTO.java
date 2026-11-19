@@ -1,6 +1,6 @@
 package lk.clean.architecture.cart.api.web.DTOs.cart.response;
 
-import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.MoneyResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartMoneyResponseDTO;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,6 +12,6 @@ public class UpdateCartItemQuantityResponseDTO {
     private UUID cartId;
     private UUID productId;
     private int quantity;
-    private MoneyResponseDTO subtotal;
+    private CartMoneyResponseDTO subtotal;
 
 }

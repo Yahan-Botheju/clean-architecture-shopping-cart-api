@@ -15,5 +15,5 @@ public class CartItemSnapshotDTO {
     private int quantity;
     private MoneyResult unitPrice;
     private boolean isAvailable;
-    private MoneyResponseDTO subTotal;
+    private CartMoneyResponseDTO subTotal;
 }

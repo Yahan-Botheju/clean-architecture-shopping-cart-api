@@ -1,7 +1,7 @@
 package lk.clean.architecture.cart.api.web.DTOs.cart.response;
 
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartItemSnapshotDTO;
-import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.MoneyResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartMoneyResponseDTO;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,6 +14,6 @@ public class GetCartResponseDTO {
     private UUID cartId;
     private String currency;
     private List<CartItemSnapshotDTO> cartItemSnapshotDTOS;
-    private MoneyResponseDTO total;
+    private CartMoneyResponseDTO total;
     private boolean isCartEmpty;
 }
