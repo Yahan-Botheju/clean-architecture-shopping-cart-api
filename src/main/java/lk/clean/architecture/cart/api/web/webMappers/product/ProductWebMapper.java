@@ -19,7 +19,7 @@ import org.mapstruct.Mapper;
 
 import java.util.UUID;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = ProductMoneyMapper.class)
 public interface ProductWebMapper {
 
     /* __CREATE_PRODUCT__ */
