@@ -9,7 +9,7 @@ public record UpdateProductResult(
         String productName,
         String productDescription,
         MoneyResult productPrice,
-        boolean isProductAvailable
+        boolean productAvailable
 ) {
     public UpdateProductResult{
         if (productId == null) {
