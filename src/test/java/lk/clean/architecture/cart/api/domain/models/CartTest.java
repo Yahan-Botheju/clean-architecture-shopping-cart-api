@@ -286,6 +286,27 @@ class CartTest {
         assertEquals("Required fields cannot be empty!", exception.getMessage());
     }
 
+    // check quantity zero throws IllegalArgumentException
+    @Test
+    void shouldThrowIllegalArgumentExceptionWhenQuantityIsZero() {
+        Cart cart = new Cart("LKR");
+
+        CartItem cartItem = new CartItem(new Product(
+                "Test-Product-01",
+                "Test-Description-01",
+                new Money(new BigDecimal("20"), "LKR")), 2);
+
+        cart.addItem(cartItem);
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            cart.replaceExistingQuantity(cartItem.getProduct().getProductId(), 0);
+        });
+
+        assertEquals("Quantity must be greater than zero!", exception.getMessage());
+        assertEquals(2, cartItem.getQuantity(), "CartItem Quantity should remain 2");
+    }
+
+
     //check with invalid quantity replace
     @Test
     void shouldThrowIllegalArgumentExceptionWhenQuantityInvalid() {
