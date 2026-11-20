@@ -62,10 +62,17 @@ public class CartRepositoryImpl implements CartRepository {
 
         CartEntity cartEntity = persistenceMapper.toCartEntity(cart);
 
+        //chek cart already exists
+        Optional<CartEntity> checkCartExistence = cartJpaRepository.findById(cartEntity.getCartId());
+
         //set logs
-        LocalDateTime createdAt = LocalDateTime.now();
-        cartEntity.setCreatedAt(createdAt);
-        cartEntity.setUpdatedAt(createdAt);
+        LocalDateTime cartTimeStamp = LocalDateTime.now();
+        if(checkCartExistence.isPresent()){
+            cartEntity.setCreatedAt(checkCartExistence.get().getCreatedAt());
+        }else {
+            cartEntity.setCreatedAt(cartTimeStamp);
+        }
+        cartEntity.setUpdatedAt(cartTimeStamp);
 
         CartEntity savedCartEntity = cartJpaRepository.save(cartEntity);
 
