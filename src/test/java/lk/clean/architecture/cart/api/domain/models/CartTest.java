@@ -286,7 +286,7 @@ class CartTest {
         assertEquals("Required fields cannot be empty!", exception.getMessage());
     }
 
-    // check quantity zero throws IllegalArgumentException
+    //check quantity zero throws IllegalArgumentException
     @Test
     void shouldThrowIllegalArgumentExceptionWhenQuantityIsZero() {
         Cart cart = new Cart("LKR");
@@ -306,6 +306,35 @@ class CartTest {
         assertEquals(2, cartItem.getQuantity(), "CartItem Quantity should remain 2");
     }
 
+    //check total cart quantity across multiple items exceeding maximum boundary
+    @Test
+    void shouldThrowIllegalStateExceptionWhenTotalCartQuantityExceedsMaximum() {
+        Cart cart = new Cart("LKR");
+
+        Product product1 = new Product(
+                "Test-Product-01",
+                "Test-Description-01",
+                new Money(new BigDecimal("20"), "LKR"));
+        Product product2 = new Product(
+                "Test-Product-02",
+                "Test-Description-02",
+                new Money(new BigDecimal("30"), "LKR"));
+
+        CartItem item1 = new CartItem(product1, 90);
+        CartItem item2 = new CartItem(product2, 5);
+
+        cart.addItem(item1);
+        cart.addItem(item2);
+
+        //90 + 15 = 105 (> 100)
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
+            cart.replaceExistingQuantity(product2.getProductId(), 15);
+        });
+
+        assertEquals("Quantity exceeded!", exception.getMessage());
+        assertEquals(90, item1.getQuantity(), "Item 1 quantity should remain 90");
+        assertEquals(5, item2.getQuantity(), "Item 2 quantity should remain 5");
+    }
 
     //check with invalid quantity replace
     @Test
