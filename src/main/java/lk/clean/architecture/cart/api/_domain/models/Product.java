@@ -50,7 +50,7 @@ public class Product {
 
     /* __PRIVATE_CONSTRUCTOR__ */
 
-    private Product(UUID productId, String productName, String productDescription, Money productPrice, boolean isProductAvailable) {
+    public Product(UUID productId, String productName, String productDescription, Money productPrice, boolean isProductAvailable) {
         if (productId == null){
             throw new IllegalArgumentException("Product id cannot be null");
         }
