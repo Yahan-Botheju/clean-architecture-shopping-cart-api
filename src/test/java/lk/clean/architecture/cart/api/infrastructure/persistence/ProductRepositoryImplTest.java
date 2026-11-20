@@ -1,9 +1,8 @@
-package lk.clean.architecture.cart.api.infrastructure.persistence.persistenceMapper;
+package lk.clean.architecture.cart.api.infrastructure.persistence;
 
 import lk.clean.architecture.cart.api._domain.models.Money;
 import lk.clean.architecture.cart.api._domain.models.Product;
 import lk.clean.architecture.cart.api._domain.repositories.ProductRepository;
-import lk.clean.architecture.cart.api.infrastructure.persistence.ProductRepositoryImpl;
 import lk.clean.architecture.cart.api.infrastructure.persistence.entities.ProductEntity;
 import lk.clean.architecture.cart.api.infrastructure.persistence.jpa.ProductJpaRepository;
 import lk.clean.architecture.cart.api.infrastructure.persistence.persistenceMappers.PersistenceMapper;
@@ -37,33 +36,34 @@ public class ProductRepositoryImplTest {
     @InjectMocks
     private ProductRepositoryImpl productRepositoryImpl;
 
+    //test product-find-by-id successfully
     @Test
     void shouldFindProductByIdSuccessfully() {
-        // 1. Given (අවශ්‍ය IDs, Entities සහ Domain Models සකස් කිරීම)
+        //create mock inputs
         UUID productId = UUID.randomUUID();
-
         ProductEntity productEntity = new ProductEntity();
-        productEntity.setProductId(productId);
-
-        Product product  = new Product(
+        Product expectedProduct = new Product(
+                productId,
                 "Test-Product-01",
                 "Test-Description-01",
-                new Money(new BigDecimal("150.00"), "LKR"));
-
-
-
+                new Money(new BigDecimal("100.00"), "LKR"),
+                true
+        );
+        //mock methods
         when(productJpaRepository.findById(productId)).thenReturn(Optional.of(productEntity));
-        when(persistenceMapper.toProductDomainModel(productEntity)).thenReturn(product);
+        when(persistenceMapper.toProductDomainModel(productEntity)).thenReturn(expectedProduct);
 
-        // 3. Execute the method under test
+
         Optional<Product> result = productRepositoryImpl.findById(productId);
 
-        // 4. Assertions
+        //expectations
         assertTrue(result.isPresent(), "Product should be present");
-        assertEquals(productId, result.get().getProductId(), "Product ID should match");
-        assertEquals("Test-Product", result.get().getProductName(), "Product name should match");
-
-        // 5. Verifications
+        assertEquals(productId, result.get().getProductId());
+        assertEquals("Test-Product-01", result.get().getProductName());
+        assertEquals("Test-Description-01", result.get().getProductDescription());
+        assertEquals(new BigDecimal("100.00"), result.get().getProductPrice().amount());
+        assertEquals("LKR", result.get().getProductPrice().currency());
+        //verify
         verify(productJpaRepository).findById(productId);
         verify(persistenceMapper).toProductDomainModel(productEntity);
     }
