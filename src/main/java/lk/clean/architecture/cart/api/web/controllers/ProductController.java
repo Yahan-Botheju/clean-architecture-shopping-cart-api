@@ -91,7 +91,7 @@ public class ProductController {
     }
 
     //change-product-status
-    @PostMapping("/{productId}//product-status")
+    @PostMapping("/{productId}/product-status")
     public ResponseEntity<ChangeProductStatusResponseDTO> changeProductStatus(
             @PathVariable UUID productId,
             @Valid @RequestBody ChangeProductStatusRequestDTO changeProductStatusRequestDTO
