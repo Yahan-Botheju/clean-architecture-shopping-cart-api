@@ -16,8 +16,7 @@ import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -66,5 +65,38 @@ public class ProductRepositoryImplTest {
         //verify
         verify(productJpaRepository).findById(productId);
         verify(persistenceMapper).toProductDomainModel(productEntity);
+    }
+
+    //test product save successfully
+    @Test
+    void shouldSaveProductSuccessfully() {
+        //mock inputs
+        UUID productId = UUID.randomUUID();
+        Product inputProduct = new Product(
+                productId,
+                "Test-Product-01",
+                "Test-Description-01",
+                new Money(new BigDecimal("150.00"), "LKR"),
+                true
+        );
+
+        ProductEntity productEntity = new ProductEntity();
+        ProductEntity savedProductEntity = new ProductEntity();
+
+        when(persistenceMapper.toProductEntity(inputProduct)).thenReturn(productEntity);
+        when(productJpaRepository.save(productEntity)).thenReturn(savedProductEntity);
+        when(persistenceMapper.toProductDomainModel(savedProductEntity)).thenReturn(inputProduct);
+
+        Product savedProduct = productRepositoryImpl.save(inputProduct);
+
+        //expectations
+        assertNotNull(savedProduct, "Saved product should not be null");
+        assertEquals(productId, savedProduct.getProductId());
+        assertEquals("Test-Product-01", savedProduct.getProductName());
+        assertEquals(new BigDecimal("150.00"), savedProduct.getProductPrice().amount());
+
+        verify(persistenceMapper).toProductEntity(inputProduct);
+        verify(productJpaRepository).save(productEntity);
+        verify(persistenceMapper).toProductDomainModel(savedProductEntity);
     }
 }
