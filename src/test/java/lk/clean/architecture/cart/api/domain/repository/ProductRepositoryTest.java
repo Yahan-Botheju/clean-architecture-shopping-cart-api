@@ -17,6 +17,12 @@ public class ProductRepositoryTest implements ProductRepository {
         return Optional.ofNullable(products.get(productId));
     }
 
+    @Override
+    public Product save(Product product) {
+        products.put(product.getProductId(), product);
+        return product;
+    }
+
     //initiate method for add values into map
     public Product addProduct(Product product) {
         products.put(product.getProductId(), product);
