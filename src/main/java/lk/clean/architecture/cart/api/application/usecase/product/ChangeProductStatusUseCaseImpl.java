@@ -24,11 +24,11 @@ public class ChangeProductStatusUseCaseImpl implements ChangeProductStatusUseCas
                 .orElseThrow(() -> new ProductNotFoundException("Product not found!"));
 
         //check product current status
-        if(!product.isProductAvailable() && !changeProductStatusCommand.productStatus()) {
+        if(!product.isProductAvailable() && changeProductStatusCommand.productStatus() != null) {
             throw new IllegalStateException("Product already in inactive state!");
         }
-        if(changeProductStatusCommand.productStatus() && product.isProductAvailable()) {
-            throw new IllegalStateException("Product already in inactive state!");
+        if(changeProductStatusCommand.productStatus() != null && product.isProductAvailable()) {
+            throw new IllegalStateException("Product already in active state!");
         }
 
         //change product-status through domain
