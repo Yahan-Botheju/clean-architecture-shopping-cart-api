@@ -28,8 +28,6 @@ public class UpdateProductUseCaseImpl implements UpdateProductUseCase {
                 updateProductCommand.productDescription(),
                 new Money(updateProductCommand.productPrice().amount(), updateProductCommand.productPrice().currency())
         );
-        //set product available
-        product.setProductAvailable();
         //save updated product
         Product updatedProduct = productRepository.save(product);
 
