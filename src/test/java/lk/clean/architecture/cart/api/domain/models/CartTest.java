@@ -306,6 +306,34 @@ class CartTest {
         assertEquals(2, cartItem.getQuantity(), "CartItem Quantity should remain 2");
     }
 
+    //check replacing quantity with multiple items within maximum boundary succeed
+    @Test
+    void shouldReplaceQuantitySuccessfullyWithMultipleItemsWithinLimit() {
+        Cart cart = new Cart("LKR");
+
+        Product product1 = new Product(
+                "Test-Product-01",
+                "Test-Description-01",
+                new Money(new BigDecimal("20"), "LKR"));
+        Product product2 = new Product(
+                "Test-Product-02",
+                "Test-Description-02",
+                new Money(new BigDecimal("30"), "LKR"));
+
+        CartItem item1 = new CartItem(product1, 40);
+        CartItem item2 = new CartItem(product2, 10);
+
+        cart.addItem(item1);
+        cart.addItem(item2);
+
+        //40 + 60 = 100 (<= 100)
+        cart.replaceExistingQuantity(product2.getProductId(), 60);
+
+        assertEquals(2, cart.getCartItems().size(), "Cart items count should be 2");
+        assertEquals(40, item1.getQuantity(), "Item 1 quantity should remain 40");
+        assertEquals(60, item2.getQuantity(), "Item 2 quantity should be updated to 60");
+    }
+
     //check total cart quantity across multiple items exceeding maximum boundary
     @Test
     void shouldThrowIllegalStateExceptionWhenTotalCartQuantityExceedsMaximum() {
