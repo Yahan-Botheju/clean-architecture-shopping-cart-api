@@ -5,7 +5,9 @@ import lk.clean.architecture.cart.api._domain.repositories.CartRepository;
 import lk.clean.architecture.cart.api.application.exception.CartNotFoundException;
 import lk.clean.architecture.cart.api.application.records.cart.commands.ClearCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.results.ClearCartResult;
+import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
 public class ClearCartUseCaseImpl implements ClearCartUseCase {
 
     //inject required dependencies

@@ -4,7 +4,9 @@ import lk.clean.architecture.cart.api._domain.models.Cart;
 import lk.clean.architecture.cart.api._domain.repositories.CartRepository;
 import lk.clean.architecture.cart.api.application.records.cart.commands.CreateCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.results.CreateCartResult;
+import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
 public class CreateCartUseCaseImpl implements CreateCartUseCase {
 
     //inject required dependencies

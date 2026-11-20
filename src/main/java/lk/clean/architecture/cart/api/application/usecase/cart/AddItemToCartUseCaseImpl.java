@@ -8,8 +8,9 @@ import lk.clean.architecture.cart.api.application.exception.ProductNotFoundExcep
 import lk.clean.architecture.cart.api.application.records.cart.commands.AddItemToCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
+import org.springframework.transaction.annotation.Transactional;
 
-
+@Transactional
 public class AddItemToCartUseCaseImpl implements AddItemToCartUseCase {
 
     //inject required dependence

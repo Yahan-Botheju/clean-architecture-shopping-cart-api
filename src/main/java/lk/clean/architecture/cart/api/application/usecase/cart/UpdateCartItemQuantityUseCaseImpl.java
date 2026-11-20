@@ -8,8 +8,9 @@ import lk.clean.architecture.cart.api.application.exception.ProductNotFoundExcep
 import lk.clean.architecture.cart.api.application.records.cart.commands.UpdateCartItemQuantityCommand;
 import lk.clean.architecture.cart.api.application.records.cart.results.UpdateCartItemQuantityResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
+import org.springframework.transaction.annotation.Transactional;
 
-
+@Transactional
 public class UpdateCartItemQuantityUseCaseImpl implements UpdateCartItemQuantityUseCase {
 
     //inject required dependencies
