@@ -7,7 +7,7 @@ import lk.clean.architecture.cart.api.web.DTOs.cart.request.AddItemToCartRequest
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.CreateCartRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.UpdateCartItemQuantityRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.*;
-import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.MoneyResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartMoneyResponseDTO;
 import lk.clean.architecture.cart.api.web.webMappers.cart.CartWebMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -95,7 +95,7 @@ public class CartControllerTest {
         UUID cartId = UUID.randomUUID();
         UUID productId = UUID.randomUUID();
         int quantity = 2;
-        MoneyResponseDTO subtotal = new MoneyResponseDTO();
+        CartMoneyResponseDTO subtotal = new CartMoneyResponseDTO();
         subtotal.setCurrency("LKR");
         subtotal.setAmount(new BigDecimal("500.00"));
 
@@ -179,7 +179,7 @@ public class CartControllerTest {
         GetCartCommand mockCommand = mock(GetCartCommand.class);
         GetCartResult mockResult = mock(GetCartResult.class);
 
-        MoneyResponseDTO moneyResponseDTO = new MoneyResponseDTO();
+        CartMoneyResponseDTO moneyResponseDTO = new CartMoneyResponseDTO();
         moneyResponseDTO.setAmount(new BigDecimal("1500.00"));
         moneyResponseDTO.setCurrency(currency);
 
