@@ -16,7 +16,7 @@ public class ChangeProductStatusUseCaseImplTest {
 
     //should change product status
     @Test
-    void shouldSuccessfullyChangeProductStatus() {
+    void shouldSuccessfullyChangeActiveProductIntoDeactivate() {
         //mock repo
         ProductRepositoryTest productRepositoryTest = new ProductRepositoryTest();
 
@@ -50,5 +50,45 @@ public class ChangeProductStatusUseCaseImplTest {
 
         assertFalse(optionalMockProduct.get().isProductAvailable(), "Product should be inactive state");
         assertFalse(productStatusResult.productAvailable(), "Result status should be inactive");
+    }
+
+    //should change product status
+    @Test
+    void shouldSuccessfullyChangeInactiveProductIntoActiveStatus() {
+        //mock repo
+        ProductRepositoryTest productRepositoryTest = new ProductRepositoryTest();
+
+        //inject mock repo to actual dependencies
+        ChangeProductStatusUseCaseImpl changeProductStatusUseCaseImpl = new ChangeProductStatusUseCaseImpl(productRepositoryTest);
+
+        //create mock product for save
+        Product mockProduct = new Product(
+                "test-product-name",
+                "test-product-description",
+                new Money(new BigDecimal("100"), "LKR")
+        );
+        //product inactive
+        mockProduct.setProductUnavailable();
+        //save mock product
+        Product savedMockProduct = productRepositoryTest.save(mockProduct);
+        //check product is in active state
+        assertFalse(savedMockProduct.isProductAvailable(), "Product should be in inactive state before changing status");
+        //input as product to inactive
+        ChangeProductStatusCommand changeProductStatusCommand = new ChangeProductStatusCommand(
+                savedMockProduct.getProductId(),
+                true
+        );
+        //set to usecase
+        ChangeProductStatusResult productStatusResult = changeProductStatusUseCaseImpl.productStatus(changeProductStatusCommand);
+        //get saved product
+        Optional<Product> optionalMockProduct = productRepositoryTest.findById(savedMockProduct.getProductId());
+        //expectations
+        assertEquals(savedMockProduct.getProductId(), optionalMockProduct.get().getProductId(), "IDs should be same");
+        assertEquals("test-product-name", optionalMockProduct.get().getProductName(), "Product name should be same");
+        assertEquals("test-product-description", optionalMockProduct.get().getProductDescription(), "Product description should be same");
+        assertEquals(new Money(new BigDecimal("100"), "LKR"), optionalMockProduct.get().getProductPrice(), "Product price should be same");
+
+        assertTrue(optionalMockProduct.get().isProductAvailable(), "Product should be active state");
+        assertTrue(productStatusResult.productAvailable(), "Result status should be active");
     }
 }
