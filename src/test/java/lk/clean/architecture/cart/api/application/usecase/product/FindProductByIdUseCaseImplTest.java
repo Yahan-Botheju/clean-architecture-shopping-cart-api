@@ -2,6 +2,7 @@ package lk.clean.architecture.cart.api.application.usecase.product;
 
 import lk.clean.architecture.cart.api._domain.models.Money;
 import lk.clean.architecture.cart.api._domain.models.Product;
+import lk.clean.architecture.cart.api.application.exception.ProductNotFoundException;
 import lk.clean.architecture.cart.api.application.records.product.commands.FindProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.FindProductResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
@@ -9,9 +10,9 @@ import lk.clean.architecture.cart.api.domain.repository.ProductRepositoryTest;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FindProductByIdUseCaseImplTest {
 
@@ -45,5 +46,22 @@ public class FindProductByIdUseCaseImplTest {
         assertEquals("Ergonomic wireless mouse", findProductResult.productDescription(), "Product description should be same");
         assertEquals(new MoneyResult(new BigDecimal("1500"), "LKR"), findProductResult.productPrice(), "Product price should be same");
         assertTrue(findProductResult.productAvailable(), "Product availability should be true");
+    }
+
+    //test exception is thrown when product is not available
+    @Test
+    void shouldThrowProductNotFoundExceptionWhenProductIdDoesNotExist() {
+
+        ProductRepositoryTest productRepositoryTest = new ProductRepositoryTest();
+        FindProductByIdUseCaseImpl findProductByIdUseCaseImpl = new FindProductByIdUseCaseImpl(productRepositoryTest);
+
+        UUID mockProduct = UUID.randomUUID();
+        FindProductCommand findProductCommand = new FindProductCommand(mockProduct);
+
+        //expectations
+        ProductNotFoundException exception = assertThrows(ProductNotFoundException.class, () -> {
+            findProductByIdUseCaseImpl.findProduct(findProductCommand);
+        });
+        assertEquals("product not found!", exception.getMessage());
     }
 }
