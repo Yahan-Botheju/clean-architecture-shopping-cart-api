@@ -1,15 +1,31 @@
 package lk.clean.architecture.cart.api.web.controllers;
 
+import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
+import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
 import lk.clean.architecture.cart.api.application.usecase.product.ChangeProductStatusUseCase;
 import lk.clean.architecture.cart.api.application.usecase.product.CreateProductUseCase;
 import lk.clean.architecture.cart.api.application.usecase.product.FindProductByIdUseCase;
 import lk.clean.architecture.cart.api.application.usecase.product.UpdateProductUseCase;
+import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequestDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.request.separation_records.ProductMoneyRequestDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.CreateProductResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.separation_records.ProductMoneyResponseDTO;
 import lk.clean.architecture.cart.api.web.webMappers.product.ProductWebMapper;
+import org.junit.jupiter.api.MediaType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+import java.util.UUID;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(ProductController.class)
 public class ProductControllerTest {
@@ -21,7 +37,6 @@ public class ProductControllerTest {
     private ObjectMapper objectMapper;
 
     //inject mock dependencies
-
     @MockitoBean
     private CreateProductUseCase createProductUseCase;
     @MockitoBean
@@ -32,4 +47,62 @@ public class ProductControllerTest {
     private ChangeProductStatusUseCase changeProductStatusUseCase;
     @MockitoBean
     private ProductWebMapper productWebMapper;
+
+
+    //test create-product
+    @Test
+    void shouldCreateProductSuccessfully() throws Exception {
+        //mock inputs
+        UUID productId = UUID.randomUUID();
+        BigDecimal amount = new BigDecimal("2500.00");
+        String currency = "LKR";
+
+        ProductMoneyRequestDTO moneyRequestDTO = new ProductMoneyRequestDTO();
+        moneyRequestDTO.setAmount(amount);
+        moneyRequestDTO.setCurrency(currency);
+
+        CreateProductRequestDTO requestDTO = new CreateProductRequestDTO();
+        requestDTO.setProductName("Wireless Mouse");
+        requestDTO.setProductDescription("Ergonomic wireless mouse");
+        requestDTO.setProductPrice(moneyRequestDTO);
+
+        CreateProductCommand mockCommand = mock(CreateProductCommand.class);
+        CreateProductResult mockResult = mock(CreateProductResult.class);
+
+        ProductMoneyResponseDTO moneyResponseDTO = new ProductMoneyResponseDTO();
+        moneyResponseDTO.setAmount(amount);
+        moneyResponseDTO.setCurrency(currency);
+
+        CreateProductResponseDTO responseDTO = new CreateProductResponseDTO();
+        responseDTO.setProductId(productId);
+        responseDTO.setProductName("Wireless Mouse");
+        responseDTO.setProductDescription("Ergonomic wireless mouse");
+        responseDTO.setProductPrice(moneyResponseDTO);
+        responseDTO.setProductAvailable(true);
+
+        when(productWebMapper.toCreateProductCommand(any(CreateProductRequestDTO.class)))
+                .thenReturn(mockCommand);
+        when(createProductUseCase.createProduct(mockCommand))
+                .thenReturn(mockResult);
+        when(productWebMapper.toCreateProductResponseDTO(mockResult))
+                .thenReturn(responseDTO);
+
+
+        mockMvc.perform(post("/api/v1/products/create")
+                        .contentType(String.valueOf(MediaType.APPLICATION_JSON))
+                        .content(objectMapper.writeValueAsString(requestDTO)))
+                .andExpect(status().isCreated())
+                //expectations
+                .andExpect(header().string("Location", "/api/v1/products/create"))
+                .andExpect(jsonPath("$.productId").value(productId.toString()))
+                .andExpect(jsonPath("$.productName").value("Wireless Mouse"))
+                .andExpect(jsonPath("$.productDescription").value("Ergonomic wireless mouse"))
+                .andExpect(jsonPath("$.productPrice.amount").value(2500.00))
+                .andExpect(jsonPath("$.productPrice.currency").value("LKR"))
+                .andExpect(jsonPath("$.productAvailable").value(true));
+
+        verify(productWebMapper).toCreateProductCommand(any(CreateProductRequestDTO.class));
+        verify(createProductUseCase).createProduct(mockCommand);
+        verify(productWebMapper).toCreateProductResponseDTO(mockResult);
+    }
 }
