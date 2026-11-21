@@ -1,8 +1,10 @@
 package lk.clean.architecture.cart.api.web.controllers;
 
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
+import lk.clean.architecture.cart.api.application.records.product.commands.FindProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
+import lk.clean.architecture.cart.api.application.records.product.results.FindProductResult;
 import lk.clean.architecture.cart.api.application.records.product.results.UpdateProductResult;
 import lk.clean.architecture.cart.api.application.usecase.product.ChangeProductStatusUseCase;
 import lk.clean.architecture.cart.api.application.usecase.product.CreateProductUseCase;
@@ -12,6 +14,7 @@ import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequ
 import lk.clean.architecture.cart.api.web.DTOs.product.request.UpdateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.separation_records.ProductMoneyRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.CreateProductResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.FindProductByIdResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.UpdateProductResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.separation_records.ProductMoneyResponseDTO;
 import lk.clean.architecture.cart.api.web.webMappers.product.ProductWebMapper;
@@ -164,5 +167,51 @@ public class ProductControllerTest {
         verify(productWebMapper).toUpdateProductCommand(eq(productId), any(UpdateProductRequestDTO.class));
         verify(updateProductUseCase).updateProduct(mockCommand);
         verify(productWebMapper).toUpdateProductResponseDTO(mockResult);
+    }
+
+    //test find-product-by-id
+    @Test
+    void shouldFindProductByIdSuccessfully() throws Exception {
+        //mock inputs
+        UUID productId = UUID.randomUUID();
+        BigDecimal amount = new BigDecimal("2500.00");
+        String currency = "LKR";
+
+        FindProductCommand mockCommand = mock(FindProductCommand.class);
+        FindProductResult mockResult = mock(FindProductResult.class);
+
+        ProductMoneyResponseDTO moneyResponseDTO = new ProductMoneyResponseDTO();
+        moneyResponseDTO.setAmount(amount);
+        moneyResponseDTO.setCurrency(currency);
+
+        FindProductByIdResponseDTO responseDTO = new FindProductByIdResponseDTO();
+        responseDTO.setProductId(productId);
+        responseDTO.setProductName("Wireless Mouse");
+        responseDTO.setProductDescription("Ergonomic wireless mouse");
+        responseDTO.setProductPrice(moneyResponseDTO);
+        responseDTO.setProductAvailable(true);
+
+        //dependencies mocking
+        when(productWebMapper.toFindProductCommand(eq(productId)))
+                .thenReturn(mockCommand);
+        when(findProductByIdUseCase.findProduct(mockCommand))
+                .thenReturn(mockResult);
+        when(productWebMapper.toFindProductResponseDTO(mockResult))
+                .thenReturn(responseDTO);
+
+        mockMvc.perform(get("/api/v1/products/{productId}", productId)
+                        .contentType(String.valueOf(MediaType.APPLICATION_JSON)))
+                .andExpect(status().isFound())
+                //expectations
+                .andExpect(jsonPath("$.productId").value(productId.toString()))
+                .andExpect(jsonPath("$.productName").value("Wireless Mouse"))
+                .andExpect(jsonPath("$.productDescription").value("Ergonomic wireless mouse"))
+                .andExpect(jsonPath("$.productPrice.amount").value(2500.00))
+                .andExpect(jsonPath("$.productPrice.currency").value("LKR"))
+                .andExpect(jsonPath("$.productAvailable").value(true));
+
+        verify(productWebMapper).toFindProductCommand(eq(productId));
+        verify(findProductByIdUseCase).findProduct(mockCommand);
+        verify(productWebMapper).toFindProductResponseDTO(mockResult);
     }
 }
