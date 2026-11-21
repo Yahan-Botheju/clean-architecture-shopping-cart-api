@@ -2,6 +2,7 @@ package lk.clean.architecture.cart.api.application.usecase.product;
 
 import lk.clean.architecture.cart.api._domain.models.Money;
 import lk.clean.architecture.cart.api._domain.models.Product;
+import lk.clean.architecture.cart.api.application.exception.ProductNotFoundException;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.UpdateProductResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyCommand;
@@ -11,9 +12,9 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.Optional;
+import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class UpdateProductUseCaseImplTest {
 
@@ -60,5 +61,32 @@ public class UpdateProductUseCaseImplTest {
         assertTrue(findProduct.isPresent(), "Updated product should exist in repository");
         assertEquals("Updated-Product-01", findProduct.get().getProductName(), "Repository product name should be updated");
         assertEquals(new BigDecimal("250"), findProduct.get().getProductPrice().amount(), "Repository product price should be updated");
+    }
+
+    //test exceptions is thrown when unavailable product is found
+    @Test
+    void shouldThrowProductNotFoundExceptionWhenUpdatingNonExistentProduct() {
+
+        //mock repo
+        ProductRepositoryTest productRepositoryTest = new ProductRepositoryTest();
+
+        //inject dependencies
+        UpdateProductUseCaseImpl updateProductUseCaseImpl = new UpdateProductUseCaseImpl(productRepositoryTest);
+
+        //non existence product
+        UUID fakeProductId = UUID.randomUUID();
+
+        UpdateProductCommand updateProductCommand = new UpdateProductCommand(
+                fakeProductId,
+                "Updated-Product-01",
+                "Updated-Description-01",
+                new MoneyCommand(new BigDecimal("250"), "LKR")
+        );
+
+        //expectations
+        ProductNotFoundException exception = assertThrows(ProductNotFoundException.class, () -> {
+            updateProductUseCaseImpl.updateProduct(updateProductCommand);
+        });
+        assertEquals("Product is not found!", exception.getMessage());
     }
 }
