@@ -2,6 +2,7 @@ package lk.clean.architecture.cart.api.application.usecase.product;
 
 import lk.clean.architecture.cart.api._domain.models.Money;
 import lk.clean.architecture.cart.api._domain.models.Product;
+import lk.clean.architecture.cart.api.application.exception.ProductNotFoundException;
 import lk.clean.architecture.cart.api.application.records.product.commands.ChangeProductStatusCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.ChangeProductStatusResult;
 import lk.clean.architecture.cart.api.domain.repository.ProductRepositoryTest;
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -90,5 +92,23 @@ public class ChangeProductStatusUseCaseImplTest {
 
         assertTrue(optionalMockProduct.get().isProductAvailable(), "Product should be active state");
         assertTrue(productStatusResult.productAvailable(), "Result status should be active");
+    }
+
+    //test unavailable product
+    @Test
+    void shouldThrowProductNotFoundExceptionWhenChangingStatusOfNonExistentProduct() {
+        ProductRepositoryTest productRepositoryTest = new ProductRepositoryTest();
+        ChangeProductStatusUseCaseImpl changeProductStatusUseCaseImpl = new ChangeProductStatusUseCaseImpl(productRepositoryTest);
+
+        ChangeProductStatusCommand command = new ChangeProductStatusCommand(
+                UUID.randomUUID(),
+                true
+        );
+
+        ProductNotFoundException exception = assertThrows(ProductNotFoundException.class, () -> {
+            changeProductStatusUseCaseImpl.productStatus(command);
+        });
+
+        assertEquals("Product not found!", exception.getMessage());
     }
 }
