@@ -1,9 +1,6 @@
 package lk.clean.architecture.cart.api.web.webMappers.cart;
 
-import lk.clean.architecture.cart.api.application.records.cart.commands.AddItemToCartCommand;
-import lk.clean.architecture.cart.api.application.records.cart.commands.CreateCartCommand;
-import lk.clean.architecture.cart.api.application.records.cart.commands.GetCartCommand;
-import lk.clean.architecture.cart.api.application.records.cart.commands.UpdateCartItemQuantityCommand;
+import lk.clean.architecture.cart.api.application.records.cart.commands.*;
 import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.CreateCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.GetCartResult;
@@ -245,5 +242,25 @@ public class CartWebMapperTest {
         assertNotNull(responseDTO.getSubtotal(),  "Subtotal should not be null");
         assertEquals(new BigDecimal("300.00"), responseDTO.getSubtotal().getAmount(),  "Subtotal amount should be 300");
         assertEquals("LKR", responseDTO.getSubtotal().getCurrency(),  "Currency should be LKR");
+    }
+
+
+    /* __REMOVE_ITEM_FROM_CART__ */
+
+
+    //test remove item from cart request to command
+    @Test
+    void shouldMapToRemoveItemFromCartCommand() {
+        //mock request values
+        UUID cartId = UUID.randomUUID();
+        UUID productId = UUID.randomUUID();
+
+        //mapping
+        RemoveItemFromCartCommand command = cartWebMapper.toRemoveItemFromCartCommand(cartId, productId);
+
+        //expectations
+        assertNotNull(command,  "command obj should not be null");
+        assertEquals(cartId, command.cartId(),  "Both cart IDs should be the same as the one given");
+        assertEquals(productId, command.productId(),   "Product id should be the same as the one given");
     }
 }
