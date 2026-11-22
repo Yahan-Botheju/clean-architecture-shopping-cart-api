@@ -2,15 +2,19 @@ package lk.clean.architecture.cart.api.web.webMappers.cart;
 
 import lk.clean.architecture.cart.api.application.records.cart.commands.AddItemToCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.commands.CreateCartCommand;
+import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.CreateCartResult;
+import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.AddItemToCartRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.CreateCartRequestDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.AddItemToCartResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.CreateCartResponseDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -87,5 +91,30 @@ public class CartWebMapperTest {
         assertEquals(cartId, command.cartId(), "Cart id should be the same as the one given");
         assertEquals(productId, command.productId(), "Product id should be the same as the one given");
         assertEquals(2, command.quantity(), "Quantity should be the same as the one given");
+    }
+
+    //test result to response
+    @Test
+    void shouldMapToAddItemToCartResponseDTO() {
+        //mock values
+        UUID cartId = UUID.randomUUID();
+        UUID productId = UUID.randomUUID();
+        int quantity = 2;
+        MoneyResult subtotal = new MoneyResult(new BigDecimal("200.00"), "LKR");
+
+        //set mock values to separation class
+        AddItemToCartResult result = new AddItemToCartResult(cartId, productId, quantity, subtotal);
+
+        //to responseDTO
+        AddItemToCartResponseDTO responseDTO = cartWebMapper.toAddItemToCartResponseDTO(result);
+
+        //expectations-responses
+        assertNotNull(responseDTO);
+        assertEquals(cartId, responseDTO.getCartId(),  "Cart id should be the same as the one given");
+        assertEquals(productId, responseDTO.getProductId(),   "Product id should be the same as the one given");
+        assertEquals(2, responseDTO.getQuantity(), "Quantity should be 2");
+        assertNotNull(responseDTO.getSubtotal(), "Sub total should be 200");
+        assertEquals(new BigDecimal("200.00"), responseDTO.getSubtotal().getAmount());
+        assertEquals("LKR", responseDTO.getSubtotal().getCurrency());
     }
 }
