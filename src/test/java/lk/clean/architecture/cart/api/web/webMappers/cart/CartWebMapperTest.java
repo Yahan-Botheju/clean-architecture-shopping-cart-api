@@ -5,6 +5,7 @@ import lk.clean.architecture.cart.api._domain.models.Money;
 import lk.clean.architecture.cart.api.application.records.cart.commands.AddItemToCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.commands.CreateCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.commands.GetCartCommand;
+import lk.clean.architecture.cart.api.application.records.cart.commands.UpdateCartItemQuantityCommand;
 import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.CreateCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.GetCartResult;
@@ -12,6 +13,7 @@ import lk.clean.architecture.cart.api.application.records.separation_results.Car
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.AddItemToCartRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.CreateCartRequestDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.request.UpdateCartItemQuantityRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.AddItemToCartResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.CreateCartResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.GetCartResponseDTO;
@@ -195,5 +197,31 @@ public class CartWebMapperTest {
         assertEquals(new BigDecimal("400.00"), responseDTO.getTotal().getAmount(), "Total amount should be 400");
         assertEquals("LKR", responseDTO.getCurrency(), "Currency should be LKR");
         assertFalse(responseDTO.isCartEmpty());
+    }
+
+    /* __UPDATE_CART_ITEM_QUANTITY__ */
+
+
+    //test update-cart requestDTO to use-case command
+    @Test
+    void shouldMapToUpdateCartItemQuantityCommand() {
+        //mock inputs
+        UUID cartId = UUID.randomUUID();
+        UUID productId = UUID.randomUUID();
+        int quantity = 3;
+
+        //set values to requestDTO
+        UpdateCartItemQuantityRequestDTO requestDTO = new UpdateCartItemQuantityRequestDTO();
+        requestDTO.setQuantity(quantity);
+
+        //requestDTO to command mapping
+        UpdateCartItemQuantityCommand command =
+                cartWebMapper.toUpdateCartItemQuantityCommand(cartId, productId, requestDTO);
+
+        //expectations
+        assertNotNull(command, "command obj should not be null");
+        assertEquals(cartId, command.cartId(), "Both cart IDs should be the same as the one given");
+        assertEquals(productId, command.productId(),  "Product id should be the same as the one given");
+        assertEquals(3, command.quantity(), "Quantity should be 3");
     }
 }
