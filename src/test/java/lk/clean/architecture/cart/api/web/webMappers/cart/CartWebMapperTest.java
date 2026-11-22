@@ -1,21 +1,30 @@
 package lk.clean.architecture.cart.api.web.webMappers.cart;
 
+import lk.clean.architecture.cart.api._domain.models.CartItemSnapshot;
+import lk.clean.architecture.cart.api._domain.models.Money;
 import lk.clean.architecture.cart.api.application.records.cart.commands.AddItemToCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.commands.CreateCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.commands.GetCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.CreateCartResult;
+import lk.clean.architecture.cart.api.application.records.cart.results.GetCartResult;
+import lk.clean.architecture.cart.api.application.records.separation_results.CartItemSnapshotResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.AddItemToCartRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.CreateCartRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.AddItemToCartResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.CreateCartResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.GetCartResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartItemSnapshotDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartMoneyResponseDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -132,5 +141,59 @@ public class CartWebMapperTest {
         //expectations
         assertNotNull(command);
         assertEquals(cartId, command.cartId());
+    }
+
+    //test get-cart to response
+    @Test
+    void shouldMapToGetCartResponseDTO() {
+        //mock cart values
+        UUID cartId = UUID.randomUUID();
+        String currency = "LKR";
+        boolean isCartEmpty = false;
+
+        //mock product values
+        UUID productId = UUID.randomUUID();
+        String productName = "Test-ProductName";
+        String productDescription = "Test-ProductDescription";
+        int quantity = 2;
+        MoneyResult unitPrice = new MoneyResult(new BigDecimal("200.00"), "LKR");
+        boolean available = true;
+        MoneyResult subtotal = new MoneyResult(new BigDecimal("400.00"), "LKR");
+
+        List<CartItemSnapshotResult> cartItemSnapshotResults = List.of(
+                new CartItemSnapshotResult(
+                        productId,
+                        productName,
+                        productDescription,
+                        quantity,
+                        unitPrice,
+                        available,
+                        subtotal
+                )
+        );
+
+        MoneyResult totalPrice = new MoneyResult(new BigDecimal("400.00"), currency);
+
+        //set values result class
+        GetCartResult result = new GetCartResult(
+                cartId,
+                currency,
+                cartItemSnapshotResults,
+                totalPrice,
+                isCartEmpty
+        );
+
+        //Mapper call
+        GetCartResponseDTO responseDTO = cartWebMapper.toGetCartResponseDTO(result);
+
+        //expectations
+        assertNotNull(responseDTO);
+        assertEquals(cartId, responseDTO.getCartId(), "Cart id should be the same as the one given");
+        assertEquals("LKR", responseDTO.getCurrency(), "Currency should be LKR");
+        assertEquals(1, responseDTO.getCartItemSnapshotDTOS().size(), "Cart size should be 1");
+        assertNotNull(responseDTO.getTotal(), "Total should not be empty");
+        assertEquals(new BigDecimal("400.00"), responseDTO.getTotal().getAmount(), "Total amount should be 400");
+        assertEquals("LKR", responseDTO.getCurrency(), "Currency should be LKR");
+        assertFalse(responseDTO.isCartEmpty());
     }
 }
