@@ -299,4 +299,19 @@ public class CartWebMapperTest {
         assertNotNull(command,  "command obj should not be null");
         assertEquals(cartId, command.cartId(),  "Both cart IDs should be the same as the one given");
     }
+
+    //test clear cart result to response
+    @Test
+    void shouldMapToClearCartResponseDTO() {
+        UUID cartId = UUID.randomUUID();
+        boolean cartEmpty = false;
+
+        ClearCartResult result = new ClearCartResult(cartId, cartEmpty);
+
+        ClearCartResponseDTO responseDTO = cartWebMapper.toClearCartResponseDTO(result);
+
+        assertNotNull(responseDTO,  "ResponseDTO obj should not be null");
+        assertEquals(cartId, responseDTO.getCartId(),  "Both cart IDs should be the same as the one given");
+        assertEquals(cartEmpty, responseDTO.isCartEmpty(), "Cart empty should be true");
+    }
 }
