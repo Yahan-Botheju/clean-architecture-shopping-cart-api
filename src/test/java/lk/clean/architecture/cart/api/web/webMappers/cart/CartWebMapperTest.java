@@ -1,7 +1,5 @@
 package lk.clean.architecture.cart.api.web.webMappers.cart;
 
-import lk.clean.architecture.cart.api._domain.models.CartItemSnapshot;
-import lk.clean.architecture.cart.api._domain.models.Money;
 import lk.clean.architecture.cart.api.application.records.cart.commands.AddItemToCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.commands.CreateCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.commands.GetCartCommand;
@@ -9,6 +7,7 @@ import lk.clean.architecture.cart.api.application.records.cart.commands.UpdateCa
 import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.CreateCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.GetCartResult;
+import lk.clean.architecture.cart.api.application.records.cart.results.UpdateCartItemQuantityResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.CartItemSnapshotResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.AddItemToCartRequestDTO;
@@ -17,15 +16,13 @@ import lk.clean.architecture.cart.api.web.DTOs.cart.request.UpdateCartItemQuanti
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.AddItemToCartResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.CreateCartResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.GetCartResponseDTO;
-import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartItemSnapshotDTO;
-import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartMoneyResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.UpdateCartItemQuantityResponseDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -60,8 +57,8 @@ public class CartWebMapperTest {
         CreateCartCommand command = cartWebMapper.toCreateCartCommand(requestDTO);
 
         //expectations
-        assertNotNull(command);
-        assertEquals("LKR", command.currency());
+        assertNotNull(command, "Command should not be null");
+        assertEquals("LKR", command.currency(), "Currencies should be LKR");
     }
 
     //test result to response-dto
@@ -75,9 +72,9 @@ public class CartWebMapperTest {
         CreateCartResponseDTO responseDTO = cartWebMapper.toCreateCartResponseDTO(result);
 
         //expectations
-        assertNotNull(responseDTO);
-        assertEquals(cartId, responseDTO.getCartId());
-        assertEquals("LKR", responseDTO.getCurrency());
+        assertNotNull(responseDTO, "Response Obj should not be null");
+        assertEquals(cartId, responseDTO.getCartId(), "cart ID should be the same");
+        assertEquals("LKR", responseDTO.getCurrency(), "Currency should be LKR");
         assertTrue(responseDTO.isCartEmpty(), "Cart should be empty");
     }
 
@@ -121,13 +118,13 @@ public class CartWebMapperTest {
         AddItemToCartResponseDTO responseDTO = cartWebMapper.toAddItemToCartResponseDTO(result);
 
         //expectations-responses
-        assertNotNull(responseDTO);
+        assertNotNull(responseDTO, "Response Obj should not be null");
         assertEquals(cartId, responseDTO.getCartId(),  "Cart id should be the same as the one given");
         assertEquals(productId, responseDTO.getProductId(),   "Product id should be the same as the one given");
         assertEquals(2, responseDTO.getQuantity(), "Quantity should be 2");
         assertNotNull(responseDTO.getSubtotal(), "Sub total should be 200");
-        assertEquals(new BigDecimal("200.00"), responseDTO.getSubtotal().getAmount());
-        assertEquals("LKR", responseDTO.getSubtotal().getCurrency());
+        assertEquals(new BigDecimal("200.00"), responseDTO.getSubtotal().getAmount(), "Sub total should be 200");
+        assertEquals("LKR", responseDTO.getSubtotal().getCurrency(), "Currency should be LKR");
     }
 
     /* __GET_CART__ */
@@ -223,5 +220,30 @@ public class CartWebMapperTest {
         assertEquals(cartId, command.cartId(), "Both cart IDs should be the same as the one given");
         assertEquals(productId, command.productId(),  "Product id should be the same as the one given");
         assertEquals(3, command.quantity(), "Quantity should be 3");
+    }
+
+    //test update-cart-item-quantity result to response
+    @Test
+    void shouldMapToUpdateCartItemQuantityResponseDTO() {
+        //mock inputs
+        UUID cartId = UUID.randomUUID();
+        UUID productId = UUID.randomUUID();
+        MoneyResult subtotal = new MoneyResult(new BigDecimal("300.00"), "LKR");
+
+        //set to result
+        UpdateCartItemQuantityResult result = new UpdateCartItemQuantityResult(cartId, productId, 3, subtotal);
+
+        //mapping
+        UpdateCartItemQuantityResponseDTO responseDTO =
+                cartWebMapper.toUpdateCartItemQuantityResponseDTO(result);
+
+        //exceptions
+        assertNotNull(responseDTO, "ResponseDTO obj should not be null");
+        assertEquals(cartId, responseDTO.getCartId(),  "Both cart IDs should be the same as the one given");
+        assertEquals(productId, responseDTO.getProductId(),   "Product id should be the same as the one given");
+        assertEquals(3, responseDTO.getQuantity(),  "Quantity should be 3");
+        assertNotNull(responseDTO.getSubtotal(),  "Subtotal should not be null");
+        assertEquals(new BigDecimal("300.00"), responseDTO.getSubtotal().getAmount(),  "Subtotal amount should be 300");
+        assertEquals("LKR", responseDTO.getSubtotal().getCurrency(),  "Currency should be LKR");
     }
 }
