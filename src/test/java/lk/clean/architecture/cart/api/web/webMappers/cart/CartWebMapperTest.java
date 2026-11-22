@@ -1,14 +1,17 @@
 package lk.clean.architecture.cart.api.web.webMappers.cart;
 
 import lk.clean.architecture.cart.api.application.records.cart.commands.CreateCartCommand;
+import lk.clean.architecture.cart.api.application.records.cart.results.CreateCartResult;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.CreateCartRequestDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.CreateCartResponseDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CartWebMapperTest {
 
@@ -27,7 +30,7 @@ public class CartWebMapperTest {
 
     /* __CREATE_CART__ */
 
-    //test create-cart-command
+    //test req-dto to create-cart-command
     @Test
     void shouldMapToCreateCartCommand() {
         //create req-dto obj
@@ -41,5 +44,22 @@ public class CartWebMapperTest {
         //expectations
         assertNotNull(command);
         assertEquals("LKR", command.currency());
+    }
+
+    //test result to response-dto
+    @Test
+    void shouldMapToCreateCartResponseDTO() {
+        //mock result class
+        UUID cartId = UUID.randomUUID();
+        CreateCartResult result = new CreateCartResult(cartId, "LKR", true);
+
+        //to response
+        CreateCartResponseDTO responseDTO = cartWebMapper.toCreateCartResponseDTO(result);
+
+        //expectations
+        assertNotNull(responseDTO);
+        assertEquals(cartId, responseDTO.getCartId());
+        assertEquals("LKR", responseDTO.getCurrency());
+        assertTrue(responseDTO.isCartEmpty(), "Cart should be empty");
     }
 }
