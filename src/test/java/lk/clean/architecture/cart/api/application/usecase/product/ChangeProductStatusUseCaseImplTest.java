@@ -152,4 +152,47 @@ public class ChangeProductStatusUseCaseImplTest {
         assertEquals("Product is already in active state!", exception.getMessage());
     }
 
+    //test inactive product is gonna inactive
+    @Test
+    void shouldThrowIllegalStateExceptionWhenDeactivateProductGoingToDeactivate(){
+
+        //mock repos
+        ProductRepositoryTest productRepositoryTest = new ProductRepositoryTest();
+        ChangeProductStatusUseCaseImpl changeProductStatusUseCaseImpl = new ChangeProductStatusUseCaseImpl(productRepositoryTest);
+
+        //create mock product
+        Product mockProduct = new Product(
+                "test-product-name",
+                "test-product-description",
+                new Money(new BigDecimal("100"), "LKR")
+        );
+
+        //make product deactivate
+        mockProduct.setProductUnavailable();
+
+        //check product is in deactivate state
+        assertFalse(mockProduct.isProductAvailable(), "Product in deactivate state");
+
+        //save product
+        productRepositoryTest.save(mockProduct);
+
+        //change product state to deactivate
+        ChangeProductStatusCommand changeProductStatusCommand = new ChangeProductStatusCommand(
+                mockProduct.getProductId(),
+                false
+        );
+
+        //get saved product
+        Optional<Product> optionalMockProduct = productRepositoryTest.findById(mockProduct.getProductId());
+
+        //expectations
+        Exception exception = assertThrows(IllegalStateException.class, () -> {
+            changeProductStatusUseCaseImpl.productStatus(changeProductStatusCommand);
+        });
+
+        assertEquals(mockProduct.getProductId(), optionalMockProduct.get().getProductId(), "IDs should be same");
+        assertEquals(mockProduct.getProductName(), optionalMockProduct.get().getProductName(), "Product name should be same");
+        assertEquals("Product is already in inactive state!", exception.getMessage());
+    }
+
 }
