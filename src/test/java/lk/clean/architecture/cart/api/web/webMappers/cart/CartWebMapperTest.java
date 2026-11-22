@@ -1,19 +1,13 @@
 package lk.clean.architecture.cart.api.web.webMappers.cart;
 
 import lk.clean.architecture.cart.api.application.records.cart.commands.*;
-import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
-import lk.clean.architecture.cart.api.application.records.cart.results.CreateCartResult;
-import lk.clean.architecture.cart.api.application.records.cart.results.GetCartResult;
-import lk.clean.architecture.cart.api.application.records.cart.results.UpdateCartItemQuantityResult;
+import lk.clean.architecture.cart.api.application.records.cart.results.*;
 import lk.clean.architecture.cart.api.application.records.separation_results.CartItemSnapshotResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.AddItemToCartRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.CreateCartRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.UpdateCartItemQuantityRequestDTO;
-import lk.clean.architecture.cart.api.web.DTOs.cart.response.AddItemToCartResponseDTO;
-import lk.clean.architecture.cart.api.web.DTOs.cart.response.CreateCartResponseDTO;
-import lk.clean.architecture.cart.api.web.DTOs.cart.response.GetCartResponseDTO;
-import lk.clean.architecture.cart.api.web.DTOs.cart.response.UpdateCartItemQuantityResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
@@ -262,5 +256,29 @@ public class CartWebMapperTest {
         assertNotNull(command,  "command obj should not be null");
         assertEquals(cartId, command.cartId(),  "Both cart IDs should be the same as the one given");
         assertEquals(productId, command.productId(),   "Product id should be the same as the one given");
+    }
+
+    //test result to response mapping
+    @Test
+    void shouldMapToRemoveItemFromCartResponseDTO() {
+        //mock return values
+        UUID cartId = UUID.randomUUID();
+        UUID productId = UUID.randomUUID();
+        boolean isCartEmpty = true;
+
+        //set values to result
+        RemoveItemFromCartResult result = new RemoveItemFromCartResult(
+                cartId,
+                productId,
+                isCartEmpty
+        );
+
+        //mapping
+        RemoveItemFromCartResponseDTO responseDTO = cartWebMapper.toRemoveItemFromCartResponseDTO(result);
+
+        //expectations
+        assertNotNull(responseDTO, "ResponseDTO obj should not be null");
+        assertEquals(cartId, responseDTO.getCartId(), "Both cart IDs should be the same as the one given");
+        assertEquals(result.removedProductId(), responseDTO.getRemovedProductId(), "Product id should be the same as the one given");
     }
 }
