@@ -2,6 +2,7 @@ package lk.clean.architecture.cart.api.web.webMappers.cart;
 
 import lk.clean.architecture.cart.api.application.records.cart.commands.AddItemToCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.commands.CreateCartCommand;
+import lk.clean.architecture.cart.api.application.records.cart.commands.GetCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.CreateCartResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
@@ -116,5 +117,20 @@ public class CartWebMapperTest {
         assertNotNull(responseDTO.getSubtotal(), "Sub total should be 200");
         assertEquals(new BigDecimal("200.00"), responseDTO.getSubtotal().getAmount());
         assertEquals("LKR", responseDTO.getSubtotal().getCurrency());
+    }
+
+    /* __GET_CART__ */
+
+    //test cart-request
+    @Test
+    void shouldMapToGetCartCommand() {
+        UUID cartId = UUID.randomUUID();
+
+        //mapping
+        GetCartCommand command = cartWebMapper.toGetCartCommand(cartId);
+
+        //expectations
+        assertNotNull(command);
+        assertEquals(cartId, command.cartId());
     }
 }
