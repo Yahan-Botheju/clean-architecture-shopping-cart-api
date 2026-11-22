@@ -281,4 +281,22 @@ public class CartWebMapperTest {
         assertEquals(cartId, responseDTO.getCartId(), "Both cart IDs should be the same as the one given");
         assertEquals(result.removedProductId(), responseDTO.getRemovedProductId(), "Product id should be the same as the one given");
     }
+
+
+    /* __CLEAR_CART__ */
+
+
+    //test clear cart request to command
+    @Test
+    void shouldMapToClearCartCommand() {
+        //mock id
+        UUID cartId = UUID.randomUUID();
+
+        //mapping
+        ClearCartCommand command = cartWebMapper.toClearCartCommand(cartId);
+
+        //expectations
+        assertNotNull(command,  "command obj should not be null");
+        assertEquals(cartId, command.cartId(),  "Both cart IDs should be the same as the one given");
+    }
 }
