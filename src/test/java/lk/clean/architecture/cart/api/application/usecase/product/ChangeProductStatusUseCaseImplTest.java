@@ -111,4 +111,45 @@ public class ChangeProductStatusUseCaseImplTest {
 
         assertEquals("Product not found!", exception.getMessage());
     }
+
+    //test active product is gonna active
+    @Test
+    void shouldThrowIllegalStateExceptionWhenActiveProductGoingToActive(){
+
+        //mock repos
+        ProductRepositoryTest productRepositoryTest = new ProductRepositoryTest();
+        ChangeProductStatusUseCaseImpl changeProductStatusUseCaseImpl = new ChangeProductStatusUseCaseImpl(productRepositoryTest);
+
+        //create mock product
+        Product mockProduct = new Product(
+                "test-product-name",
+                "test-product-description",
+                new Money(new BigDecimal("100"), "LKR")
+        );
+
+        //check product is in active state
+        assertTrue(mockProduct.isProductAvailable(), "Product in active state");
+
+        //save product
+        productRepositoryTest.save(mockProduct);
+
+        //change product state to active
+        ChangeProductStatusCommand changeProductStatusCommand = new ChangeProductStatusCommand(
+                mockProduct.getProductId(),
+                true
+        );
+
+        //get saved product
+        Optional<Product> optionalMockProduct = productRepositoryTest.findById(mockProduct.getProductId());
+
+        //expectations
+        Exception exception = assertThrows(IllegalStateException.class, () -> {
+            changeProductStatusUseCaseImpl.productStatus(changeProductStatusCommand);
+        });
+
+        assertEquals(mockProduct.getProductId(), optionalMockProduct.get().getProductId(), "IDs should be same");
+        assertEquals(mockProduct.getProductName(), optionalMockProduct.get().getProductName(), "Product name should be same");
+        assertEquals("Product is already in active state!", exception.getMessage());
+    }
+
 }
