@@ -2,10 +2,12 @@ package lk.clean.architecture.cart.api.web.webMappers.cart;
 
 import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.GetCartResult;
+import lk.clean.architecture.cart.api.application.records.cart.results.UpdateCartItemQuantityResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.CartItemSnapshotResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.AddItemToCartResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.GetCartResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.UpdateCartItemQuantityResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartItemSnapshotDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartMoneyResponseDTO;
 import org.junit.jupiter.api.BeforeEach;
@@ -155,5 +157,30 @@ public class CartMoneyMapperTest {
         assertEquals(new BigDecimal("200.00"), itemDTO.getUnitPrice().amount(), "Unit price amount should match");
         assertNotNull(itemDTO.getSubTotal(), "Item subtotal should not be null");
         assertEquals(new BigDecimal("400.00"), itemDTO.getSubTotal().getAmount(), "Item subtotal amount should match");
+    }
+
+
+    //test update-cartItem-quantity-result to response Money map
+    @Test
+    void shouldMapUpdateCartItemQuantityMoneyMap() {
+        //mock inputs
+        UUID cartId = UUID.randomUUID();
+        UUID productId = UUID.randomUUID();
+        int quantity = 4;
+        MoneyResult subtotal = new MoneyResult(new BigDecimal("400.00"), "LKR");
+
+        UpdateCartItemQuantityResult result = new UpdateCartItemQuantityResult(
+                cartId, productId, quantity, subtotal);
+
+        //mappings
+        UpdateCartItemQuantityResponseDTO updateCartItemQuantityResponseDTO = cartMoneyMapper.updateCartItemQuantity_MoneyMap(result);
+
+        //expectations
+        assertNotNull(updateCartItemQuantityResponseDTO, "Mapped UpdateCartItemQuantityResponseDTO should not be null");
+        assertEquals(cartId, updateCartItemQuantityResponseDTO.getCartId(),  "Cart ID should be the same as the one provided");
+        assertEquals(productId, updateCartItemQuantityResponseDTO.getProductId(),  "Product ID should be the same as the one provided");
+        assertEquals(4, updateCartItemQuantityResponseDTO.getQuantity(), "Quantity should be 4");
+        assertEquals(new BigDecimal("400.00"), updateCartItemQuantityResponseDTO.getSubtotal().getAmount(), "Subtotal should be 400");
+        assertEquals("LKR", updateCartItemQuantityResponseDTO.getSubtotal().getCurrency(),  "Subtotal currency should be LKR");
     }
 }
