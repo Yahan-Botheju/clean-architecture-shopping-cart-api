@@ -1,7 +1,9 @@
 package lk.clean.architecture.cart.api.web.webMappers.cart;
 
+import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.CartItemSnapshotResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.AddItemToCartResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartItemSnapshotDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartMoneyResponseDTO;
 import org.junit.jupiter.api.BeforeEach;
@@ -71,5 +73,29 @@ public class CartMoneyMapperTest {
         assertEquals(2, cartSnapShotDto.getQuantity(), "Quantity should be 2");
         assertEquals(new BigDecimal("500.00"), cartSnapShotDto.getUnitPrice().amount(), "Unit price should be 500.00");
         assertEquals(new BigDecimal("1000.00"), cartSnapShotDto.getSubTotal().getAmount(), "Sub total amount should be 1000.00");
+    }
+
+    //test AddItemCartResult to addItemCartResponseDTO money mapping
+    @Test
+    void shouldMapAddItemToCartMoneyMap() {
+        //mock inputs
+        UUID cartId = UUID.randomUUID();
+        UUID productId = UUID.randomUUID();
+        int quantity = 2;
+        MoneyResult subtotal = new MoneyResult(new BigDecimal("200.00"), "LKR");
+
+        //set values to result obj
+        AddItemToCartResult result = new AddItemToCartResult(cartId, productId, quantity, subtotal);
+
+        //mappings
+        AddItemToCartResponseDTO cartResponseDTO = cartMoneyMapper.addItemToCart_MoneyMap(result);
+
+        //expectations
+        assertNotNull(cartResponseDTO, "Object should not be null");
+        assertEquals(cartId, cartResponseDTO.getCartId(),  "Cart ID should be the same as the one provided");
+        assertEquals(productId, cartResponseDTO.getProductId(),   "Product ID should be the same as the one provided");
+        assertEquals(2, cartResponseDTO.getQuantity(),  "Quantity should be 2");
+        assertEquals(new BigDecimal("200.00"), cartResponseDTO.getSubtotal().getAmount(),  "Sub total amount should be 2000.00");
+        assertEquals("LKR", cartResponseDTO.getSubtotal().getCurrency(), "Currency should be LKR");
     }
 }
