@@ -4,6 +4,7 @@ import lk.clean.architecture.cart.api.application.records.product.commands.Chang
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.FindProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
+import lk.clean.architecture.cart.api.application.records.product.results.ChangeProductStatusResult;
 import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
 import lk.clean.architecture.cart.api.application.records.product.results.FindProductResult;
 import lk.clean.architecture.cart.api.application.records.product.results.UpdateProductResult;
@@ -12,6 +13,7 @@ import lk.clean.architecture.cart.api.web.DTOs.product.request.ChangeProductStat
 import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.UpdateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.separation_records.ProductMoneyRequestDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.ChangeProductStatusResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.CreateProductResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.FindProductByIdResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.UpdateProductResponseDTO;
@@ -233,5 +235,35 @@ public class ProductWebMapperTest {
         assertNotNull(command, "Mapped ChangeProductStatusCommand should not be null");
         assertEquals(productId, command.productId(), "Product ID should match");
         assertEquals(false, command.productStatus(), "Product status should be false");
+    }
+
+    //test status result to response
+    @Test
+    void shouldMapToChangeProductStatusResponseDTO() {
+        UUID productId = UUID.randomUUID();
+        BigDecimal amount = new BigDecimal("2000.00");
+        String currency = "LKR";
+        boolean productStatus = false;
+
+        ChangeProductStatusResult result = new ChangeProductStatusResult(
+                productId,
+                "Test-ProductName",
+                "Test-ProductDescription",
+                new MoneyResult(amount, currency),
+                productStatus
+        );
+
+        //mapping
+        ChangeProductStatusResponseDTO responseDTO = productWebMapper.toChangeProductStatusResponseDTO(result);
+
+        //expectations
+        assertNotNull(responseDTO, "Mapped ChangeProductStatusResponseDTO should not be null");
+        assertEquals(productId, responseDTO.getProductId(), "Product ID should match");
+        assertEquals("Test-ProductName", responseDTO.getProductName(), "Product name should match");
+        assertEquals("Test-ProductDescription", responseDTO.getProductDescription(), "Product description should match");
+        assertNotNull(responseDTO.getProductPrice(), "Product price should not be null");
+        assertEquals(amount, responseDTO.getProductPrice().getAmount(), "Price amount should match");
+        assertEquals(currency, responseDTO.getProductPrice().getCurrency(), "Price currency should match");
+        assertFalse(responseDTO.isProductAvailable(), "Availability should be false");
     }
 }
