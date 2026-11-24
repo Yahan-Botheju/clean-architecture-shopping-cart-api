@@ -3,11 +3,13 @@ package lk.clean.architecture.cart.api.web.webMappers.product;
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
+import lk.clean.architecture.cart.api.application.records.product.results.UpdateProductResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.UpdateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.separation_records.ProductMoneyRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.CreateProductResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.UpdateProductResponseDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
@@ -130,4 +132,35 @@ public class ProductWebMapperTest {
         assertEquals(currency, command.productPrice().currency(), "Price currency should match");
     }
 
+
+    //test result to response
+    @Test
+    void shouldMapToUpdateProductResponseDTO() {
+        //mock values
+        UUID productId = UUID.randomUUID();
+        BigDecimal amount = new BigDecimal("3500.00");
+        String currency = "LKR";
+
+        //set to result obj
+        UpdateProductResult result = new UpdateProductResult(
+                productId,
+                "Test-ProductName",
+                "Test-ProductDescription",
+                new MoneyResult(amount, currency),
+                true
+        );
+
+        //mapping
+        UpdateProductResponseDTO responseDTO = productWebMapper.toUpdateProductResponseDTO(result);
+
+        //expectations
+        assertNotNull(responseDTO, "Mapped UpdateProductResponseDTO should not be null");
+        assertEquals(productId, responseDTO.getProductId(), "Product ID should match");
+        assertEquals("Test-ProductName", responseDTO.getProductName(), "Product name should match");
+        assertEquals("Test-ProductDescription", responseDTO.getProductDescription(), "Product description should match");
+        assertNotNull(responseDTO.getProductPrice(), "Product price should not be null");
+        assertEquals(amount, responseDTO.getProductPrice().getAmount(), "Price amount should match");
+        assertEquals(currency, responseDTO.getProductPrice().getCurrency(), "Price currency should match");
+        assertTrue(responseDTO.isProductAvailable(), "Availability should be true");
+    }
 }
