@@ -1,17 +1,20 @@
 package lk.clean.architecture.cart.api.web.webMappers.product;
 
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
+import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
+import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.separation_records.ProductMoneyRequestDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.CreateProductResponseDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ProductWebMapperTest {
 
@@ -57,5 +60,36 @@ public class ProductWebMapperTest {
         assertNotNull(command.productPrice(), "Product price should not be null");
         assertEquals(amount, command.productPrice().amount(), "Price amount should match");
         assertEquals(currency, command.productPrice().currency(), "Price currency should match");
+    }
+
+    //test create product result to response
+    @Test
+    void shouldMapToCreateProductResponseDTO() {
+        //mock inputs
+        UUID productId = UUID.randomUUID();
+        BigDecimal amount = new BigDecimal("1500.00");
+        String currency = "LKR";
+
+        //set to result
+        CreateProductResult result = new CreateProductResult(
+                productId,
+                "Test-ProductName",
+                "Test-ProductDescription",
+                new MoneyResult(amount, currency),
+                true
+        );
+
+        //mapping
+        CreateProductResponseDTO responseDTO = productWebMapper.toCreateProductResponseDTO(result);
+
+        //expectations
+        assertNotNull(responseDTO, "Mapped CreateProductResponseDTO should not be null");
+        assertEquals(productId, responseDTO.getProductId(), "Product ID should match");
+        assertEquals("Test-ProductName", responseDTO.getProductName(), "Product name should match");
+        assertEquals("Test-ProductDescription", responseDTO.getProductDescription(), "Product description should match");
+        assertNotNull(responseDTO.getProductPrice(), "Product price should not be null");
+        assertEquals(amount, responseDTO.getProductPrice().getAmount(), "Price amount should match");
+        assertEquals(currency, responseDTO.getProductPrice().getCurrency(), "Price currency should match");
+        assertTrue(responseDTO.isProductAvailable(), "Availability should be true");
     }
 }
