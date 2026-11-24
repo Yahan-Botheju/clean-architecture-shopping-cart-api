@@ -1,9 +1,11 @@
 package lk.clean.architecture.cart.api.web.webMappers.product;
 
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
+import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequestDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.request.UpdateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.separation_records.ProductMoneyRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.CreateProductResponseDTO;
 import org.junit.jupiter.api.BeforeEach;
@@ -92,4 +94,40 @@ public class ProductWebMapperTest {
         assertEquals(currency, responseDTO.getProductPrice().getCurrency(), "Price currency should match");
         assertTrue(responseDTO.isProductAvailable(), "Availability should be true");
     }
+
+    /* __UPDATE_PRODUCT__ */
+
+
+    //test update product request to command
+    @Test
+    void shouldMapToUpdateProductCommand() {
+        //mock values
+        UUID productId = UUID.randomUUID();
+        BigDecimal amount = new BigDecimal("3500.00");
+        String currency = "LKR";
+
+        //set to money requestDTO obj
+        ProductMoneyRequestDTO moneyRequestDTO = new ProductMoneyRequestDTO();
+        moneyRequestDTO.setAmount(amount);
+        moneyRequestDTO.setCurrency(currency);
+
+        //to requestDTO obj
+        UpdateProductRequestDTO requestDTO = new UpdateProductRequestDTO();
+        requestDTO.setProductName("Test-ProductName");
+        requestDTO.setProductDescription("Test-ProductDescription");
+        requestDTO.setProductPrice(moneyRequestDTO);
+
+        //mapping
+        UpdateProductCommand command = productWebMapper.toUpdateProductCommand(productId, requestDTO);
+
+        //expectations
+        assertNotNull(command, "Mapped UpdateProductCommand should not be null");
+        assertEquals(productId, command.productId(), "Product ID should match");
+        assertEquals("Test-ProductName", command.productName(), "Product name should match");
+        assertEquals("Test-ProductDescription", command.productDescription(), "Product description should match");
+        assertNotNull(command.productPrice(), "Product price should not be null");
+        assertEquals(amount, command.productPrice().amount(), "Price amount should match");
+        assertEquals(currency, command.productPrice().currency(), "Price currency should match");
+    }
+
 }
