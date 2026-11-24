@@ -1,5 +1,6 @@
 package lk.clean.architecture.cart.api.web.webMappers.product;
 
+import lk.clean.architecture.cart.api.application.records.product.commands.ChangeProductStatusCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.FindProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
@@ -7,6 +8,7 @@ import lk.clean.architecture.cart.api.application.records.product.results.Create
 import lk.clean.architecture.cart.api.application.records.product.results.FindProductResult;
 import lk.clean.architecture.cart.api.application.records.product.results.UpdateProductResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
+import lk.clean.architecture.cart.api.web.DTOs.product.request.ChangeProductStatusRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.UpdateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.separation_records.ProductMoneyRequestDTO;
@@ -212,5 +214,24 @@ public class ProductWebMapperTest {
         assertEquals(amount, responseDTO.getProductPrice().getAmount(), "Price amount should match");
         assertEquals(currency, responseDTO.getProductPrice().getCurrency(), "Price currency should match");
         assertTrue(responseDTO.isProductAvailable(), "Availability should be true");
+    }
+
+    /* __CHANGE_PRODUCT_STATUS__ */
+
+    //test status change request to command
+    @Test
+    void shouldMapToChangeProductStatusCommand() {
+        UUID productId = UUID.randomUUID();
+
+        ChangeProductStatusRequestDTO requestDTO = new ChangeProductStatusRequestDTO();
+        requestDTO.setProductStatus(false);
+
+        //mapping
+        ChangeProductStatusCommand command = productWebMapper.toChangeProductStatusCommand(productId, requestDTO);
+
+        //expectations
+        assertNotNull(command, "Mapped ChangeProductStatusCommand should not be null");
+        assertEquals(productId, command.productId(), "Product ID should match");
+        assertEquals(false, command.productStatus(), "Product status should be false");
     }
 }
