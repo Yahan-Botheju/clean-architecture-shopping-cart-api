@@ -1,6 +1,7 @@
 package lk.clean.architecture.cart.api.web.webMappers.product;
 
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
+import lk.clean.architecture.cart.api.application.records.product.commands.FindProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
 import lk.clean.architecture.cart.api.application.records.product.results.UpdateProductResult;
@@ -162,5 +163,21 @@ public class ProductWebMapperTest {
         assertEquals(amount, responseDTO.getProductPrice().getAmount(), "Price amount should match");
         assertEquals(currency, responseDTO.getProductPrice().getCurrency(), "Price currency should match");
         assertTrue(responseDTO.isProductAvailable(), "Availability should be true");
+    }
+
+    /* __FIND_PRODUCT_BY_ID__ */
+
+
+    //test find product by id to command
+    @Test
+    void shouldMapToFindProductCommand() {
+        UUID productId = UUID.randomUUID();
+
+        //mapping
+        FindProductCommand command = productWebMapper.toFindProductCommand(productId);
+
+        //expectations
+        assertNotNull(command, "Mapped FindProductCommand should not be null");
+        assertEquals(productId, command.productId(), "Product ID should match");
     }
 }
