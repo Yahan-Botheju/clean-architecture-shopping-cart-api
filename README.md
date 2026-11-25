@@ -1,7 +1,8 @@
 # Shopping Cart REST API
 
-A backend REST API for managing products and shopping carts, built with **Java, Spring Boot, PostgreSQL, and Clean Architecture** principles.
+---
 
+A backend REST API for managing products and shopping carts, built with **Java, Spring Boot, PostgreSQL, and Clean Architecture** principles.
 The project focuses on maintaining a clear separation of concerns, enforcing business rules within the domain layer, and keeping infrastructure and web concerns independent of the core business logic.
 
 ---
