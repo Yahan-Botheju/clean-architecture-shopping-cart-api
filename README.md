@@ -136,76 +136,169 @@ The response follows the reverse direction through Application Result records an
 ## 📂 Project Structure
 
 ```text
-src/
-├── main/
-│   ├── java/
-│   │   └── lk/
-│   │       └── clean/
-│   │           └── architecture/
-│   │               └── cart/
-│   │                   └── api/
+
+api
+├── 📁 modules
+│   ├── 📁 cart_commerce                                    @Cart Bounded Context
+│   │   ├── 📁 domain                                       @Core Business Logic & Enterprise Rules
+│   │   │   ├── 📁 enums                                    @Domain Enumerations
+│   │   │   ├── 📁 exceptions                               @Domain Business Exceptions
+│   │   │   ├── 📁 models                                   @Pure Domain Entities & Value Objects
+│   │   │   │   ├── Cart.java                               #Cart Aggregate Root
+│   │   │   │   ├── CartItem.java                           #Cart Line Item Entity
+│   │   │   │   ├── CartItemSnapshot.java                   #Cart Item Snapshot Value Object
+│   │   │   │   └── Money.java                              #Money Value Object
+│   │   │   └── 📁 repositories                             @Outbound Port Interfaces (Abstractions)
+│   │   │       └── CartRepository.java                     #Cart Persistence Interface
+│   │   │
+│   │   ├── 📁 usecase                                      @Application Specific Business Rules
+│   │   │   ├── 📁 commands                                 @Inbound Action Commands (Records)
+│   │   │   │   ├── AddItemToCartCommand.java
+│   │   │   │   ├── ClearCartCommand.java
+│   │   │   │   ├── CreateCartCommand.java
+│   │   │   │   ├── GetCartCommand.java
+│   │   │   │   ├── RemoveItemFromCartCommand.java
+│   │   │   │   └── UpdateCartItemQuantityCommand.java
+│   │   │   ├── 📁 results                                  @Use Case Output Models (Records)
+│   │   │   │   ├── AddItemToCartResult.java
+│   │   │   │   ├── CartItemSnapshotResult.java
+│   │   │   │   ├── ClearCartResult.java
+│   │   │   │   ├── CreateCartResult.java
+│   │   │   │   ├── GetCartResult.java
+│   │   │   │   ├── MoneyCommand.java
+│   │   │   │   ├── MoneyResult.java
+│   │   │   │   ├── RemoveItemFromCartResult.java
+│   │   │   │   └── UpdateCartItemQuantityResult.java
+│   │   │   └── 📁 operations                               @Cart Use Case Orchestration
+│   │   │       ├── AddItemToCartUseCase.java
+│   │   │       ├── AddItemToCartUseCaseImpl.java
+│   │   │       ├── ClearCartUseCase.java
+│   │   │       ├── ClearCartUseCaseImpl.java
+│   │   │       ├── CreateCartUseCase.java
+│   │   │       ├── CreateCartUseCaseImpl.java
+│   │   │       ├── GetCartUseCase.java
+│   │   │       ├── GetCartUseCaseImpl.java
+│   │   │       ├── RemoveItemFromCartUseCase.java
+│   │   │       ├── RemoveItemFromCartUseCaseImpl.java
+│   │   │       ├── UpdateCartItemQuantityUseCase.java
+│   │   │       └── UpdateCartItemQuantityUseCaseImpl.java
+│   │   │
+│   │   ├── 📁 infrastructure                               @External Frameworks, Drivers & Adapters
+│   │   │   ├── 📁 _config                                  @Spring Framework Bean Configuration
+│   │   │   │   ├── 📁 _persistenceBeanConfig
+│   │   │   │   │   └── PersistenceBeanConfigs.java         #Cart Persistence Beans Setup
+│   │   │   │   └── 📁 _usecaseBeanConfig
+│   │   │   │       └── UseCaseBeanConfigs.java             #Cart Use Case Beans Setup
+│   │   │   └── 📁 persistence                              @Relational Database Persistence Layer
+│   │   │       ├── 📁 entities
+│   │   │       │   ├── CartEntity.java                     #JPA Cart @Entity
+│   │   │       │   └── CartItemEntity.java                 #JPA CartItem @Entity
+│   │   │       ├── 📁 jpa
+│   │   │       │   ├── CartItemJpaRepository.java          #Spring Data JPA Interface
+│   │   │       │   └── CartJpaRepository.java              #Spring Data JPA Interface
+│   │   │       ├── 📁 persistenceMapper
+│   │   │       │   └── PersistenceMapper.java              #Domain Model <-> JPA Entity Mapper
+│   │   │       └── CartRepositoryImpl.java                 #Adapter: Domain Repo -> JPA Repo
+│   │   │
+│   │   └── 📁 web                                          @Inbound HTTP Delivery Layer
+│   │       ├── 📁 controllers
+│   │       │   └── CartController.java                     #Cart REST Controller (@RestController)
+│   │       ├── 📁 DTOs                                     #Web Request / Response Models
+│   │       │   ├── 📁 request
+│   │       │   │   ├── AddItemToCartRequestDTO.java
+│   │       │   │   ├── CreateCartRequestDTO.java
+│   │       │   │   └── UpdateCartItemQuantityRequestDTO.java
+│   │       │   └── 📁 response
+│   │       │       ├── 📁 separation_records
+│   │       │       │   ├── CartItemSnapshotDTO.java
+│   │       │   │   └── CartMoneyResponseDTO.java
+│   │       │   ├── AddItemToCartResponseDTO.java
+│   │       │   ├── ClearCartResponseDTO.java
+│   │       │   ├── CreateCartResponseDTO.java
+│   │       │   ├── GetCartResponseDTO.java
+│   │       │   ├── RemoveItemFromCartResponseDTO.java
+│   │       │   └── UpdateCartItemQuantityResponseDTO.java
+│   │       └── 📁 webMappers                               @Web DTO <-> Domain Mapping
+│   │           ├── CartMoneyMapper.java
+│   │           └── CartWebMapper.java
 │   │
-│   │                       ├── _domain/
-│   │                       │   ├── models/
-│   │                       │   │   ├── Cart.java
-│   │                       │   │   ├── CartItem.java
-│   │                       │   │   ├── CartItemSnapshot.java
-│   │                       │   │   ├── Money.java
-│   │                       │   │   └── Product.java
-│   │                       │   │
-│   │                       │   └── repositories/
-│   │                       │       ├── CartRepository.java
-│   │                       │       └── ProductRepository.java
-│   │                       │
-│   │                       ├── application/
-│   │                       │   ├── exception/
-│   │                       │   ├── records/
-│   │                       │   │   ├── cart/
-│   │                       │   │   │   ├── commands/
-│   │                       │   │   │   └── results/
-│   │                       │   │   ├── product/
-│   │                       │   │   │   ├── commands/
-│   │                       │   │   │   └── results/
-│   │                       │   │   └── separation_results/
-│   │                       │   │
-│   │                       │   └── usecase/
-│   │                       │       ├── cart/
-│   │                       │       └── product/
-│   │                       │
-│   │                       ├── infrastructure/
-│   │                       │   └── persistence/
-│   │                       │       ├── configs/
-│   │                       │       ├── entities/
-│   │                       │       ├── jpa/
-│   │                       │       ├── persistenceMappers/
-│   │                       │       ├── CartRepositoryImpl.java
-│   │                       │       └── ProductRepositoryImpl.java
-│   │                       │
-│   │                       └── web/
-│   │                           ├── DTOs/
-│   │                           │   ├── cart/
-│   │                           │   └── product/
-│   │                           ├── controllers/
-│   │                           ├── exception/
-│   │                           └── webMappers/
-│   │                               ├── cart/
-│   │                               └── product/
-│   │
-│   └── resources/
-│       ├── application.properties
-│       └── example-application.properties
+│   └── 📁 product_catalog                                  @Product Catalog Bounded Context
+│       ├── 📁 domain                                       @Core Business Logic & Enterprise Rules
+│       │   ├── 📁 enums                                    @Domain Enumerations
+│       │   ├── 📁 exceptions                               @Domain Business Exceptions
+│       │   ├── 📁 models                                   @Pure Domain Entities & Value Objects
+│       │   │   └── Product.java                            #Product Domain Model
+│       │   └── 📁 repositories                             @Outbound Port Interfaces (Abstractions)
+│       │       └── ProductRepository.java                  #Product Persistence Interface
+│       │
+│       ├── 📁 usecase                                      @Application Specific Business Rules
+│       │   ├── 📁 commands                                 @Inbound Action Commands (Records)
+│       │   │   ├── ChangeProductStatusCommand.java
+│       │   │   ├── CreateProductCommand.java
+│       │   │   ├── FindProductCommand.java
+│       │   │   └── UpdateProductCommand.java
+│       │   ├── 📁 results                                  @Use Case Output Models (Records)
+│       │   │   ├── ChangeProductStatusResult.java
+│       │   │   ├── CreateProductResult.java
+│       │   │   ├── FindProductResult.java
+│       │   │   └── UpdateProductResult.java
+│       │   └── 📁 operations                               @Product Use Case Orchestration
+│       │       ├── ChangeProductStatusUseCase.java
+│       │       ├── ChangeProductStatusUseCaseImpl.java
+│       │       ├── CreateProductUseCase.java
+│       │       ├── CreateProductUseCaseImpl.java
+│       │       ├── FindProductByIdUseCase.java
+│       │       ├── FindProductByIdUseCaseImpl.java
+│       │       ├── UpdateProductUseCase.java
+│       │       └── UpdateProductUseCaseImpl.java
+│       │
+│       ├── 📁 infrastructure                               @External Frameworks, Drivers & Adapters
+│       │   ├── 📁 _config                                  @Spring Framework Bean Configuration
+│       │   │   ├── 📁 _persistenceBeanConfig
+│       │   │   │   └── PersistenceBeanConfigs.java         #Product Persistence Beans Setup
+│       │   │   └── 📁 _usecaseBeanConfig
+│       │   │       └── UseCaseBeanConfigs.java             #Product Use Case Beans Setup
+│       │   └── 📁 persistence                              @Relational Database Persistence Layer
+│       │       ├── 📁 entities
+│       │       │   └── ProductEntity.java                  #JPA Product @Entity
+│       │       ├── 📁 jpa
+│       │       │   └── ProductJpaRepository.java           #Spring Data JPA Interface
+│       │       ├── 📁 persistenceMapper
+│       │       │   └── PersistenceMapper.java              #Domain Model <-> JPA Entity Mapper
+│       │       └── ProductRepositoryImpl.java              #Adapter: Domain Repo -> JPA Repo
+│       │
+│       └── 📁 web                                          @Inbound HTTP Delivery Layer
+│           ├── 📁 controllers
+│           │   └── ProductController.java                  #Product REST Controller (@RestController)
+│           ├── 📁 DTOs                                     #Web Request / Response Models
+│           │   ├── 📁 request
+│           │   │   ├── 📁 separation_records
+│           │   │   │   └── ProductMoneyRequestDTO.java
+│           │   │   ├── ChangeProductStatusRequestDTO.java
+│           │   │   ├── CreateProductRequestDTO.java
+│           │   │   └── UpdateProductRequestDTO.java
+│           │   └── 📁 response
+│           │       ├── 📁 separation_records
+│           │       │   └── ProductMoneyResponseDTO.java
+│           │       ├── ChangeProductStatusResponseDTO.java
+│           │       ├── CreateProductResponseDTO.java
+│           │       ├── FindProductByIdResponseDTO.java
+│           │       └── UpdateProductResponseDTO.java
+│           └── 📁 webMappers                               @Web DTO <-> Domain Mapping
+│               ├── ProductMoneyMapper.java
+│               └── ProductWebMapper.java
 │
-└── test/
-    └── java/
-        └── lk/
-            └── clean/
-                └── architecture/
-                    └── cart/
-                        └── api/
-                            ├── application/
-                            ├── domain/
-                            ├── infrastructure/
-                            └── web/
+├── 📁 shared                                               @Shared Core Kernel & Utilities
+│   └── 📁 error_handling                                   @Cross-Cutting Exception Handling
+│       ├── 📁 DTOs                                         #Standard Error / API Response Models
+│       └── 📁 exception                                    @Application & Global Exception Handlers
+│           ├── CartNotFoundException.java
+│           ├── ErrorResponse.java
+│           ├── GlobalExceptionHandler.java                 #@ControllerAdvice Exception Handler
+│           ├── InvalidCartOperationException.java
+│           └── ProductNotFoundException.java
+│
+└── CartApplication.java                                    @Spring Boot Main Entrypoint
 ```
 
 ---
