@@ -1,11 +1,11 @@
 package lk.clean.architecture.cart.api.application.records.product.commands;
 
-import lk.clean.architecture.cart.api._domain.models.Money;
+import lk.clean.architecture.cart.api.application.records.separation_results.MoneyCommand;
 
 public record CreateProductCommand(
         String productName,
         String productDescription,
-        Money productPrice
+        MoneyCommand productPrice
 ) {
     public CreateProductCommand{
         if (productName == null || productName.isBlank()){

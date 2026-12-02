@@ -5,8 +5,9 @@ import lk.clean.architecture.cart.api._domain.repositories.CartRepository;
 import lk.clean.architecture.cart.api.application.exception.CartNotFoundException;
 import lk.clean.architecture.cart.api.application.records.cart.commands.RemoveItemFromCartCommand;
 import lk.clean.architecture.cart.api.application.records.cart.results.RemoveItemFromCartResult;
+import org.springframework.transaction.annotation.Transactional;
 
-
+@Transactional
 public class RemoveItemFromCartUseCaseImpl implements RemoveItemFromCartUseCase {
 
     //inject required dependencies

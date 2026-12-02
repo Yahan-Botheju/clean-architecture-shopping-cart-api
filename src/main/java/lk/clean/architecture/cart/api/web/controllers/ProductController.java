@@ -1,17 +1,26 @@
 package lk.clean.architecture.cart.api.web.controllers;
 
 import jakarta.validation.Valid;
+import lk.clean.architecture.cart.api.application.records.product.commands.ChangeProductStatusCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
+import lk.clean.architecture.cart.api.application.records.product.commands.FindProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.commands.UpdateProductCommand;
+import lk.clean.architecture.cart.api.application.records.product.results.ChangeProductStatusResult;
 import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
+import lk.clean.architecture.cart.api.application.records.product.results.FindProductResult;
 import lk.clean.architecture.cart.api.application.records.product.results.UpdateProductResult;
+import lk.clean.architecture.cart.api.application.usecase.product.ChangeProductStatusUseCase;
 import lk.clean.architecture.cart.api.application.usecase.product.CreateProductUseCase;
+import lk.clean.architecture.cart.api.application.usecase.product.FindProductByIdUseCase;
 import lk.clean.architecture.cart.api.application.usecase.product.UpdateProductUseCase;
+import lk.clean.architecture.cart.api.web.DTOs.product.request.ChangeProductStatusRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.UpdateProductRequestDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.ChangeProductStatusResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.CreateProductResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.FindProductByIdResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.UpdateProductResponseDTO;
-import lk.clean.architecture.cart.api.web.webMappers.ProductWebMapper;
+import lk.clean.architecture.cart.api.web.webMappers.product.ProductWebMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -26,15 +35,21 @@ public class ProductController {
     //inject required dependencies
     private final CreateProductUseCase  createProductUseCase;
     private final UpdateProductUseCase updateProductUseCase;
+    private final FindProductByIdUseCase findProductByIdUseCase;
+    private final ChangeProductStatusUseCase changeProductStatusUseCase;
     private final ProductWebMapper productWebMapper;
 
     public ProductController(
             CreateProductUseCase createProductUseCase,
             UpdateProductUseCase updateProductUseCase,
+            FindProductByIdUseCase findProductByIdUseCase,
+            ChangeProductStatusUseCase changeProductStatusUseCase,
             ProductWebMapper productWebMapper
     ) {
         this.createProductUseCase = createProductUseCase;
         this.updateProductUseCase = updateProductUseCase;
+        this.findProductByIdUseCase = findProductByIdUseCase;
+        this.changeProductStatusUseCase = changeProductStatusUseCase;
         this.productWebMapper = productWebMapper;
     }
 
@@ -51,9 +66,9 @@ public class ProductController {
     }
 
     //update-product
-    @PutMapping
+    @PutMapping("/{productId}")
     public ResponseEntity<UpdateProductResponseDTO> updateProduct(
-            @RequestParam UUID productId,
+            @PathVariable UUID productId,
             @Valid @RequestBody UpdateProductRequestDTO updateProductRequestDTO
     ){
         UpdateProductCommand productCommand =  productWebMapper.toUpdateProductCommand(productId, updateProductRequestDTO);
@@ -61,5 +76,30 @@ public class ProductController {
         UpdateProductResponseDTO updateProductResponseDTO = productWebMapper.toUpdateProductResponseDTO(updateProductResult);
 
         return ResponseEntity.status(HttpStatus.OK).body(updateProductResponseDTO);
+    }
+
+    //find-product-by-id
+    @GetMapping("/{productId}")
+    public ResponseEntity<FindProductByIdResponseDTO> findProductById(
+            @PathVariable UUID productId
+    ){
+        FindProductCommand findProductCommand =  productWebMapper.toFindProductCommand(productId);
+        FindProductResult findProductResult = findProductByIdUseCase.findProduct(findProductCommand);
+        FindProductByIdResponseDTO findProductResponseDTO = productWebMapper.toFindProductResponseDTO(findProductResult);
+
+        return ResponseEntity.status(HttpStatus.FOUND).body(findProductResponseDTO);
+    }
+
+    //change-product-status
+    @PostMapping("/{productId}/product-status")
+    public ResponseEntity<ChangeProductStatusResponseDTO> changeProductStatus(
+            @PathVariable UUID productId,
+            @Valid @RequestBody ChangeProductStatusRequestDTO changeProductStatusRequestDTO
+    ){
+        ChangeProductStatusCommand productStatusCommand =  productWebMapper.toChangeProductStatusCommand(productId, changeProductStatusRequestDTO);
+        ChangeProductStatusResult productStatusResult = changeProductStatusUseCase.productStatus(productStatusCommand);
+        ChangeProductStatusResponseDTO productStatusResponseDTO = productWebMapper.toChangeProductStatusResponseDTO(productStatusResult);
+
+        return ResponseEntity.status(HttpStatus.OK).body(productStatusResponseDTO);
     }
 }

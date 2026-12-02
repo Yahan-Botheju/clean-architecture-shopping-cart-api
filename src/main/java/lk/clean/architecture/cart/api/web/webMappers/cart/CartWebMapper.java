@@ -1,4 +1,4 @@
-package lk.clean.architecture.cart.api.web.webMappers;
+package lk.clean.architecture.cart.api.web.webMappers.cart;
 
 import lk.clean.architecture.cart.api.application.records.cart.commands.*;
 import lk.clean.architecture.cart.api.application.records.cart.results.*;

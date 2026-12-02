@@ -14,5 +14,5 @@ public class UpdateProductResponseDTO {
     private String productName;
     private String productDescription;
     private ProductMoneyResponseDTO productPrice;
-    private boolean isProductAvailable;
+    private boolean productAvailable;
 }

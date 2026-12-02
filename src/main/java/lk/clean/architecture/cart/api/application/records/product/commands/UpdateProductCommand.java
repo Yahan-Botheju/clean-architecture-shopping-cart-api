@@ -1,6 +1,6 @@
 package lk.clean.architecture.cart.api.application.records.product.commands;
 
-import lk.clean.architecture.cart.api._domain.models.Money;
+import lk.clean.architecture.cart.api.application.records.separation_results.MoneyCommand;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -9,7 +9,7 @@ public record UpdateProductCommand(
         UUID productId,
         String productName,
         String productDescription,
-        Money productPrice
+        MoneyCommand productPrice
 ) {
     public UpdateProductCommand {
 
@@ -22,8 +22,8 @@ public record UpdateProductCommand(
         if (productDescription == null || productDescription.trim().isBlank()) {
             throw new IllegalArgumentException("Product description cannot be empty!");
         }
-        if (productPrice == null || BigDecimal.ZERO.compareTo(productPrice.amount()) <= 0) {
-            throw new IllegalArgumentException("Product price cannot be negative!");
+        if (productPrice == null || productPrice().amount().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Product price must be grater than zero!");
         }
     }
 }

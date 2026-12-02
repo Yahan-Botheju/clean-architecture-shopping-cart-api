@@ -50,7 +50,7 @@ public class Product {
 
     /* __PRIVATE_CONSTRUCTOR__ */
 
-    private Product(UUID productId, String productName, String productDescription, Money productPrice, boolean isProductAvailable) {
+    public Product(UUID productId, String productName, String productDescription, Money productPrice, boolean isProductAvailable) {
         if (productId == null){
             throw new IllegalArgumentException("Product id cannot be null");
         }
@@ -85,12 +85,29 @@ public class Product {
         this.isProductAvailable = false;
     }
 
+    //change-product-status
+    public void changeProductStatus(Boolean productStatus){
+        if(productStatus == null){
+            throw new IllegalArgumentException("Product status cannot be null!");
+        }
+        this.isProductAvailable = productStatus;
+    }
+
     //update product
     public void updateProduct(
             String productName,
             String productDescription,
             Money productPrice
     ){
+        if(productName.trim().isBlank()){
+            throw new IllegalArgumentException("Product name cannot be empty!");
+        }
+        if(productDescription.trim().isBlank()){
+            throw new IllegalArgumentException("Product description cannot be empty!");
+        }
+        if(productPrice.amount().compareTo(BigDecimal.ZERO) <= 0){
+            throw new IllegalArgumentException("Product price cannot be null or negative");
+        }
         this.productName = productName;
         this.productDescription = productDescription;
         this.productPrice = productPrice;

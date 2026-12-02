@@ -1,4 +1,4 @@
-package lk.clean.architecture.cart.api.web.webMappers;
+package lk.clean.architecture.cart.api.web.webMappers.cart;
 
 import lk.clean.architecture.cart.api.application.records.cart.results.AddItemToCartResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.GetCartResult;
@@ -9,7 +9,7 @@ import lk.clean.architecture.cart.api.web.DTOs.cart.response.AddItemToCartRespon
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.GetCartResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.UpdateCartItemQuantityResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartItemSnapshotDTO;
-import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.MoneyResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.cart.response.separation_records.CartMoneyResponseDTO;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
@@ -17,7 +17,7 @@ public interface CartMoneyMapper {
 
     /* __MONEY_CLASSES__*/
 
-    MoneyResponseDTO toMoney(MoneyResult moneyResult);
+    CartMoneyResponseDTO toMoney(MoneyResult moneyResult);
 
 
     /* __CART_ITEM_SNAPSHOT__*/

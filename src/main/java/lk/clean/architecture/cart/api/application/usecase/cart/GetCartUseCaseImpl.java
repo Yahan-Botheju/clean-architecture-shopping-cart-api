@@ -7,10 +7,11 @@ import lk.clean.architecture.cart.api.application.records.cart.commands.GetCartC
 import lk.clean.architecture.cart.api.application.records.separation_results.CartItemSnapshotResult;
 import lk.clean.architecture.cart.api.application.records.cart.results.GetCartResult;
 import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-
+@Transactional(readOnly = true)
 public class GetCartUseCaseImpl implements GetCartUseCase {
 
     //inject required dependencies

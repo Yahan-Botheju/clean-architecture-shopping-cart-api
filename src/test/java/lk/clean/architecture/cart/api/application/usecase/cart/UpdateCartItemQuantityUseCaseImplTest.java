@@ -1,4 +1,4 @@
-package lk.clean.architecture.cart.api.application.usecase;
+package lk.clean.architecture.cart.api.application.usecase.cart;
 
 import lk.clean.architecture.cart.api._domain.models.Cart;
 import lk.clean.architecture.cart.api._domain.models.CartItem;
@@ -7,7 +7,6 @@ import lk.clean.architecture.cart.api._domain.models.Product;
 import lk.clean.architecture.cart.api.application.exception.CartNotFoundException;
 import lk.clean.architecture.cart.api.application.records.cart.commands.UpdateCartItemQuantityCommand;
 import lk.clean.architecture.cart.api.application.records.cart.results.UpdateCartItemQuantityResult;
-import lk.clean.architecture.cart.api.application.usecase.cart.UpdateCartItemQuantityUseCaseImpl;
 import lk.clean.architecture.cart.api.domain.repository.CartRepositoryTest;
 import org.junit.jupiter.api.Test;
 

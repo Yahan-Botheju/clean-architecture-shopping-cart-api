@@ -5,6 +5,7 @@ import lk.clean.architecture.cart.api._domain.models.Product;
 import lk.clean.architecture.cart.api._domain.repositories.ProductRepository;
 import lk.clean.architecture.cart.api.application.records.product.commands.CreateProductCommand;
 import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
+import lk.clean.architecture.cart.api.application.records.separation_results.MoneyResult;
 
 import java.math.BigDecimal;
 
@@ -38,7 +39,7 @@ public class CreateProductUseCaseImpl implements CreateProductUseCase {
                 savedProduct.getProductId(),
                 savedProduct.getProductName(),
                 savedProduct.getProductDescription(),
-                new Money(savedProduct.getProductPrice().amount(), savedProduct.getProductPrice().currency()),
+                new MoneyResult(savedProduct.getProductPrice().amount(), savedProduct.getProductPrice().currency()),
                 savedProduct.isProductAvailable()
         );
     }

@@ -11,6 +11,22 @@ import java.util.Optional;
 
 public class ProductRepositoryImplTest {
 
+    //test product save successfully
+    @Test
+    void shouldSaveProductSuccessfully() {
+
+        ProductRepositoryTest productRepositoryTest = new ProductRepositoryTest();
+        Product product = new Product(
+                "Test-Product-01",
+                "Test-Description-01",
+                new Money(new BigDecimal("100"), "LKR"));
+
+        Product savedProduct = productRepositoryTest.save(product);
+
+        assertNotNull(savedProduct, "Product should not be null");
+        assertEquals(product.getProductId(), savedProduct.getProductId(), "Product IDs should be same");
+    }
+
     //test product find related to its id
     @Test
     void shouldFindProductByIdSuccessfully() {

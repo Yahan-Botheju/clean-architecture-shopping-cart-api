@@ -87,6 +87,8 @@ public class Cart {
 
     //get total quantity of cart
     private boolean isCartQuantityExceeded(int newQuantity) {
+
+
         return cartItems.stream()
                 .map(item -> item.getQuantity())
                 .reduce(0, (Q1, Q2) -> Q1 + Q2) + newQuantity > MAXIMUM_ALLOWED_QUANTITY;
@@ -159,18 +161,34 @@ public class Cart {
         cartItems.remove(existingItem);
     }
 
-    //replace quantity
+    // replace quantity
     public void replaceExistingQuantity(UUID productId, int newQuantity) {
+
         if (productId == null) {
             throw new IllegalArgumentException("Required fields cannot be empty!");
         }
-        //check cart quantity is exceeded
-        if (isCartQuantityExceeded(newQuantity)) {
+
+        if (newQuantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be greater than zero!");
+        }
+
+        // Check item existence
+        CartItem existingItem = checkItem(productId);
+
+        // Get current cart quantity
+        int currentTotal = cartItems.stream()
+                .mapToInt(CartItem::getQuantity)
+                .sum();
+
+        // Calculate total quantity after replacement
+        int newTotal = currentTotal - existingItem.getQuantity() + newQuantity;
+
+        // Check cart quantity limit
+        if (newTotal > MAXIMUM_ALLOWED_QUANTITY) {
             throw new IllegalStateException("Quantity exceeded!");
         }
-        //check item existence through helper method
-        CartItem existingItem = checkItem(productId);
-        //call cartItem method to replace quantity
+
+        // Replace existing quantity
         existingItem.replaceQuantity(newQuantity);
     }
 
