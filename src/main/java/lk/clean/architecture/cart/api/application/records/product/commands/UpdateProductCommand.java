@@ -22,8 +22,8 @@ public record UpdateProductCommand(
         if (productDescription == null || productDescription.trim().isBlank()) {
             throw new IllegalArgumentException("Product description cannot be empty!");
         }
-        if (productPrice == null || productPrice().amount().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Product price must be grater than zero!");
+        if (productPrice == null || productPrice.amount() == null || productPrice.amount().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Product price must be greater than zero!");
         }
     }
 }

@@ -12,7 +12,7 @@ public interface ProductMoneyMapper {
    /* __UPDATE_PRODUCT__*/
 
    //map money request
-   MoneyCommand toUpdateProductMoneyCommand(ProductMoneyRequestDTO productMoneyRequestDTO);
+   MoneyCommand toMoneyCommand(ProductMoneyRequestDTO productMoneyRequestDTO);
    //map money response
    ProductMoneyResponseDTO toUpdateProductMoneyResponseDTO(MoneyResult moneyResult);
 }

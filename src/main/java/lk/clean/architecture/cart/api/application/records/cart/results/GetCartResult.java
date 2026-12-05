@@ -11,7 +11,7 @@ public record GetCartResult(
         String currency,
         List<CartItemSnapshotResult> cartItemSnapshotResults,
         MoneyResult calculateTotal,
-        boolean isCartEmpty
+        boolean cartEmpty
 ) {
     public GetCartResult{
         if (cartId == null) {
