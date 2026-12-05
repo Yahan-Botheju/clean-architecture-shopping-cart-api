@@ -16,15 +16,15 @@ import java.util.UUID;
 @NoArgsConstructor
 public class CartItemEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "cartItem_id", nullable = false, unique = true)
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "cartItem_id", updatable = false, nullable = false, unique = true)
     private UUID cartItemId;
     @Column(name = "product_id", nullable = false)
     private UUID productId;
     @Column(name = "quantity", nullable = false)
     private int quantity;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cart_id",  nullable = false)
     private CartEntity cart;
 }

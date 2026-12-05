@@ -27,11 +27,11 @@ public class CartEntity {
 
     @OneToMany(
             mappedBy = "cart",
-            cascade = {CascadeType.PERSIST, CascadeType.REMOVE},
+            cascade = CascadeType.ALL,
             orphanRemoval = true)
     private List<CartItemEntity> cartItems =  new ArrayList<>();
 
-    void addCartItem(CartItemEntity cartItem) {
+    public void addCartItem(CartItemEntity cartItem) {
         this.cartItems.add(cartItem);
         cartItem.setCart(this);
     }
