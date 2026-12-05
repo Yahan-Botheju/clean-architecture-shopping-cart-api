@@ -62,6 +62,11 @@ public class CartRepositoryImpl implements CartRepository {
 
         CartEntity cartEntity = persistenceMapper.toCartEntity(cart);
 
+        //turn to cart entity and assign to parent cart
+        cart.getCartItems().stream()
+                .map(persistenceMapper::toCartItemEntity)
+                .forEach(cartEntity::addCartItem);
+
         //chek cart already exists
         Optional<CartEntity> checkCartExistence = cartJpaRepository.findById(cartEntity.getCartId());
 
