@@ -15,6 +15,7 @@ public interface PersistenceMapper {
     /* __CART__ */
 
     //domain model to entity
+    @Mapping(target = "cartItems", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     CartEntity toCartEntity(Cart cart);
