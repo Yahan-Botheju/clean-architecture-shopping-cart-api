@@ -15,5 +15,5 @@ public class GetCartResponseDTO {
     private String currency;
     private List<CartItemSnapshotDTO> cartItemSnapshotDTOS;
     private CartMoneyResponseDTO total;
-    private boolean isCartEmpty;
+    private boolean cartEmpty;
 }
