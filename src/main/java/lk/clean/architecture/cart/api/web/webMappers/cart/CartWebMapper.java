@@ -7,6 +7,7 @@ import lk.clean.architecture.cart.api.web.DTOs.cart.request.CreateCartRequestDTO
 import lk.clean.architecture.cart.api.web.DTOs.cart.request.UpdateCartItemQuantityRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.cart.response.*;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 import java.util.UUID;
 
@@ -37,6 +38,9 @@ public interface CartWebMapper {
     GetCartCommand toGetCartCommand(UUID cartId);
 
     //to response
+    @Mapping(source = "cartItemSnapshotResults", target = "cartItemSnapshotDTO")
+    @Mapping(source = "calculateTotal", target = "total")
+    @Mapping(source = "cartEmpty", target = "cartEmpty")
     GetCartResponseDTO toGetCartResponseDTO(GetCartResult getCartResult);
 
 
