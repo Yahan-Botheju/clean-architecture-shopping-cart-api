@@ -99,10 +99,10 @@ public class Product {
             String productDescription,
             Money productPrice
     ){
-        if(productName.trim().isBlank()){
+        if(productName == null || productName.trim().isBlank()){
             throw new IllegalArgumentException("Product name cannot be empty!");
         }
-        if(productDescription.trim().isBlank()){
+        if(productDescription == null || productDescription.trim().isBlank()){
             throw new IllegalArgumentException("Product description cannot be empty!");
         }
         if(productPrice.amount().compareTo(BigDecimal.ZERO) <= 0){
