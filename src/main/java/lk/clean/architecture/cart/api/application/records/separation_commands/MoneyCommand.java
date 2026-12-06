@@ -1,4 +1,4 @@
-package lk.clean.architecture.cart.api.application.records.separation_results;
+package lk.clean.architecture.cart.api.application.records.separation_commands;
 
 import java.math.BigDecimal;
 
