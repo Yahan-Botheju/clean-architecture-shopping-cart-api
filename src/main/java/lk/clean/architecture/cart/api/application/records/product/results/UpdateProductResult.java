@@ -15,7 +15,7 @@ public record UpdateProductResult(
         if (productId == null) {
             throw new IllegalArgumentException("productId cannot be empty");
         }
-        if(productName.trim().isBlank()){
+        if(productName == null || productName.trim().isBlank()){
             throw new IllegalArgumentException("productName cannot be empty");
         }
     }
