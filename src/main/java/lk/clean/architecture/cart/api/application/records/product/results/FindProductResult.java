@@ -15,7 +15,7 @@ public record FindProductResult(
         if (productId == null) {
             throw new IllegalArgumentException("product ID cannot be empty!");
         }
-        if(productName.trim().isEmpty()) {
+        if(productName == null || productName.trim().isEmpty()) {
             throw new IllegalArgumentException("product name cannot be empty!");
         }
         if(productPrice == null) {

@@ -76,7 +76,7 @@ public class CartMoneyMapperTest {
         assertEquals(productId, cartSnapShotDto.getProductId(), "Product ID should be the same as the one provided");
         assertEquals("Test-Item", cartSnapShotDto.getProductName(),  "Product name should be the same as the one provided");
         assertEquals(2, cartSnapShotDto.getQuantity(), "Quantity should be 2");
-        assertEquals(new BigDecimal("500.00"), cartSnapShotDto.getUnitPrice().amount(), "Unit price should be 500.00");
+        assertEquals(new BigDecimal("500.00"), cartSnapShotDto.getUnitPrice().getAmount(), "Unit price should be 500.00");
         assertEquals(new BigDecimal("1000.00"), cartSnapShotDto.getSubTotal().getAmount(), "Sub total amount should be 1000.00");
     }
 
@@ -154,7 +154,7 @@ public class CartMoneyMapperTest {
         assertEquals(quantity, itemDTO.getQuantity(), "Quantity should match");
         assertEquals(available, itemDTO.isAvailable(), "Availability should match");
         assertNotNull(itemDTO.getUnitPrice(), "Unit price should not be null");
-        assertEquals(new BigDecimal("200.00"), itemDTO.getUnitPrice().amount(), "Unit price amount should match");
+        assertEquals(new BigDecimal("200.00"), itemDTO.getUnitPrice().getAmount(), "Unit price amount should match");
         assertNotNull(itemDTO.getSubTotal(), "Item subtotal should not be null");
         assertEquals(new BigDecimal("400.00"), itemDTO.getSubTotal().getAmount(), "Item subtotal amount should match");
     }

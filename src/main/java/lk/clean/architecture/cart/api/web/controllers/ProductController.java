@@ -87,7 +87,7 @@ public class ProductController {
         FindProductResult findProductResult = findProductByIdUseCase.findProduct(findProductCommand);
         FindProductByIdResponseDTO findProductResponseDTO = productWebMapper.toFindProductResponseDTO(findProductResult);
 
-        return ResponseEntity.status(HttpStatus.FOUND).body(findProductResponseDTO);
+        return ResponseEntity.status(HttpStatus.OK).body(findProductResponseDTO);
     }
 
     //change-product-status
