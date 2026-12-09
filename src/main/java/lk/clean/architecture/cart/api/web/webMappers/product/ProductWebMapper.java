@@ -8,6 +8,8 @@ import lk.clean.architecture.cart.api.application.records.product.results.Change
 import lk.clean.architecture.cart.api.application.records.product.results.CreateProductResult;
 import lk.clean.architecture.cart.api.application.records.product.results.FindProductResult;
 import lk.clean.architecture.cart.api.application.records.product.results.UpdateProductResult;
+import lk.clean.architecture.cart.api.application.records.product.results.product_pagination_result.GetAllProductPageOutput;
+import lk.clean.architecture.cart.api.application.records.product.results.product_pagination_result.GetAllProductResult;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.ChangeProductStatusRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.CreateProductRequestDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.request.UpdateProductRequestDTO;
@@ -15,7 +17,10 @@ import lk.clean.architecture.cart.api.web.DTOs.product.response.ChangeProductSta
 import lk.clean.architecture.cart.api.web.DTOs.product.response.CreateProductResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.FindProductByIdResponseDTO;
 import lk.clean.architecture.cart.api.web.DTOs.product.response.UpdateProductResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.product_pagination.GetAllProductsResponseDTO;
+import lk.clean.architecture.cart.api.web.DTOs.product.response.product_pagination.ProductSummaryDTO;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 import java.util.UUID;
 
@@ -56,4 +61,12 @@ public interface ProductWebMapper {
 
     //to response
     ChangeProductStatusResponseDTO  toChangeProductStatusResponseDTO(ChangeProductStatusResult changeProductStatusResult);
+
+   /* __GET_ALL_PRODUCTS__ */
+
+    //to response
+    ProductSummaryDTO toProductSummaryDTO(GetAllProductResult result);
+
+    @Mapping(source = "content", target = "products")
+    GetAllProductsResponseDTO toGetAllProductsResponseDTO(GetAllProductPageOutput<GetAllProductResult> pageOutput);
 }
