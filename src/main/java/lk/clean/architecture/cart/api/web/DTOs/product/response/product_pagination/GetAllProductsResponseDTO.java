@@ -1,4 +1,4 @@
-package lk.clean.architecture.cart.api.web.DTOs.product.response;
+package lk.clean.architecture.cart.api.web.DTOs.product.response.product_pagination;
 
 import lombok.Getter;
 import lombok.Setter;
